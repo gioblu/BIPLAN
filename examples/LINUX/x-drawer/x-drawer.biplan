@@ -3,11 +3,13 @@ print "
 X drawer example
 Please input resolution between 3 and 9:"
 
+@buf = 0
 @res = 0
 
-while @res < 3
-  @res = input
-  if (@res >= 0) @res = number @res end
+while @res != 10
+  @buf = input
+  if @buf == 10 break end
+  @res = @buf - 48
 next
 
 for #y = 0 to @res

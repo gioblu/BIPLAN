@@ -222,9 +222,9 @@ BP_FUN_T void bip_var_addr_call() {
     uint8_t d = *(dcd_ptr - 1) - BP_OFFSET;
     // Short-circuit (skip relation -> expression -> term -> factor)
     if(dcd_current == BP_VAR_ADDR && !bp_precedence(dcd_ptr[2])) {
-      bip_variables[d] = bip_variables[dcd_ptr[1] - BP_OFFSET];
+      BP_SET_VARIABLE(d, bip_variables[dcd_ptr[1] - BP_OFFSET]);
       DCD_NEXT;
-    } else bip_variables[d] = bip_eval(1);
+    } else BP_SET_VARIABLE(d, bip_eval(1));
   } else if(dcd_current == BP_FOR_ADDR) {
     DCD_NEXT;
     uint8_t bp_vac_for = *(dcd_ptr - 1) - BP_OFFSET;
