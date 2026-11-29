@@ -1,7 +1,7 @@
 include "/usr/local/BIPLAN/progress.biplan"
 
 print restart
-progress_init(30, ANSI_CYAN, ANSI_BOLD)
+progress_init(30, ANSI_CYAN)
 
 for #i = 0 to 101
   print cursor 1, 5
@@ -11,5 +11,5 @@ next
 
 progress_finish()
 
-print "Download completed!"
+print "\nDownload completed!\n"
 stop
