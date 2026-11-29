@@ -353,3 +353,8 @@ struct bip_pipes_t {
   BPM_PIPE_T *pipe;
   bool free;
 };
+
+struct bip_cache_t { 
+  const char *ptr; 
+  char *target; 
+}; 

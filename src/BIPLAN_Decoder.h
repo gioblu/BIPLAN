@@ -19,6 +19,7 @@
 char    *dcd_ptr;
 char    *dcd_next_ptr;
 uint8_t  dcd_current = BP_ENDOFINPUT;
+BP_VAR_T dcd_value;
 
 /* Get next code from BIP code --------------------------------------------- */
 BP_FUN_T void dcd_next_code() {
@@ -35,10 +36,12 @@ BP_FUN_T void dcd_next_code() {
   }
   // if digit (0-9)
   else if(*dcd_ptr >= '0' && *dcd_ptr <= '9') {
+    BP_VAR_T v = *dcd_ptr - '0';
     char *p = dcd_ptr + 1;
-    while((*p >= '0') && (*p <= '9')) p++;
+    while(*p >= '0' && *p <= '9') { v = v * 10 + (*p - '0'); p++; }
     dcd_next_ptr = p;
-    dcd_current = BP_NUMBER;
+    dcd_value    = v;
+    dcd_current  = BP_NUMBER;
   } else if(*dcd_ptr == BP_STRING) {
     char *p = dcd_ptr + 1;
     while(*p && *p != BP_STRING) {

@@ -17,9 +17,6 @@
 #pragma once
 #include "BIPLAN.h"
 
-static struct { const char *ptr; BP_VAR_T val; } bip_n_cache[BP_CACHE];
-static struct { const char *ptr; char *target; } bip_i_cache[BP_CACHE];
-
 /* BUFFERS ----------------------------------------------------------------- */
 BP_VAR_T           bip_variables     [BP_VARIABLES];
 BP_VAR_T           bip_for_variables [BP_FOR_VARIABLES];
@@ -31,6 +28,8 @@ struct bip_fun_t   bip_functions     [BP_FUN_DEPTH];
 struct bip_def_t   bip_definitions   [BP_FUN_MAX];
 struct bip_files_t bip_files         [BP_FILES_MAX];
 struct bip_pipes_t bip_pipes         [BP_PIPES_MAX];
+struct bip_cache_t bip_i_cache       [BP_CACHE];
+
 /* STATE ------------------------------------------------------------------- */
 char              *bip_program_start  = NULL;
 uint8_t            bip_fw_id          = 0;
@@ -46,7 +45,7 @@ BPM_SERIAL_T       bip_serial_fun;
 
 #define BP_READ_OR_ABORT_IF_OOB(R, B, E) \
   DCD_NEXT; \
-  R = bip_relation(); \
+  R = bip_eval(1); \
   if((R < 0) || (R >= B)) { bip_error(dcd_ptr, E); }
 
 #define BP_GET_ID(V, B, L, E) \
@@ -78,15 +77,15 @@ BPM_SERIAL_T       bip_serial_fun;
   DCD_NEXT; \
   if(dcd_current == BP_STRING) { \
     bip_read_string(bip_string); \
-    bip_sys_str_2 = bip_ignore(BP_COMMA) ? bip_relation() : 0; \
+    bip_sys_str_2 = bip_ignore(BP_COMMA) ? bip_eval(1) : 0; \
     F(B, bip_string, bip_sys_str_2); \
   } else if(bip_ignore(BP_STR_ADDR)) { \
     BP_VAR_T bip_sys_str_2_addr = *(dcd_ptr - 1) - BP_OFFSET; \
-    bip_sys_str_2 = bip_ignore(BP_COMMA) ? bip_relation() : 0; \
+    bip_sys_str_2 = bip_ignore(BP_COMMA) ? bip_eval(1) : 0; \
     F(B, bip_strings[bip_sys_str_2_addr], bip_sys_str_2); \
   } else if(dcd_current == BP_STR_ACC) { \
     BP_VAR_T si = bip_access(BP_STR_ACC); \
-    bip_sys_str_2 = bip_ignore(BP_COMMA) ? bip_relation() : 0; \
+    bip_sys_str_2 = bip_ignore(BP_COMMA) ? bip_eval(1) : 0; \
     if((si < 0) || (si >= BP_STRINGS)) \
       bip_error(dcd_ptr, BP_ERROR_STRING_GET); \
     F(B, bip_strings[si], bip_sys_str_2); \
@@ -94,9 +93,9 @@ BPM_SERIAL_T       bip_serial_fun;
 
 /* SYSTEM CALL WITH 2 EXPRESSION PARAMETER --------------------------------- */
 #define BP_SYS_EXPRESSION_2(F) \
-  BP_VAR_T bip_sys_exp = bip_expression(); \
+  BP_VAR_T bip_sys_exp = bip_eval(4); \
   BP_EXPECT(BP_COMMA); \
-  F(bip_sys_exp, bip_expression());
+  F(bip_sys_exp, bip_eval(4));
 
 /* EMPTY STRING ------------------------------------------------------------ */
 #define BP_EMPTY_STRING \
@@ -132,46 +131,88 @@ BPM_SERIAL_T       bip_serial_fun;
 
 #define BP_STATEMENT \
   switch(dcd_current) { \
-    case BP_FOR_ADDR: ; \
-    case BP_VAR_ACC: ;  /* assignment by reference */ \
-    case BP_VAR_ADDR:   bip_var_addr_call(); break; \
-    case BP_STR_ACC: ;  /* assignment by reference */ \
-    case BP_STR_ADDR:   bip_string_assignment_call(); break; \
-    case BP_FUNCTION:   bip_function_call(); DCD_NEXT; break; \
-    case BP_INCREMENT:  ; /* same as decrement */ \
-    case BP_DECREMENT:  bip_factor();  break; \
-    case BP_NEXT:       DCD_NEXT; bip_next_call(); break; \
-    case BP_FOR:        DCD_NEXT; bip_for_call(); break; \
-    case BP_IF:         DCD_NEXT; bip_if_call(); break; \
-    case BP_ELSE:       DCD_NEXT; bip_skip_block(); break; \
-    case BP_ENDIF:      DCD_NEXT; break; \
-    case BP_MEM_ACC:    bip_mem_assignment_call(); break; \
-    case BP_WHILE:      DCD_NEXT; bip_while_call(); break; \
-    case BP_BREAK:      --bip_fw_id; bip_break_call(); break; \
-    case BP_CONTINUE:   bip_continue_call(); break; \
-    case BP_IO:         DCD_NEXT; bip_io_set_call(); break; \
-    case BP_DELAY:      DCD_NEXT; BPM_DELAY(bip_expression()); break; \
-    case BP_PRINT:      DCD_NEXT; bip_print_call(); break; \
-    case BP_FILE:       bip_file_set_call(); break; \
-    case BP_PIPE:       bip_pipe_call(0); break; \
-    case BP_SERIAL:     bip_serial_call(); break; \
-    case BP_LTOA:       bip_ltoa_call(); break; \
-    case BP_RESTART:    bip_restart_call(); break; \
-    case BP_END:        bip_end_call(); break; \
+    case BP_FOR_ADDR:  ; \
+    case BP_VAR_ACC:   ; /* assignment by reference */ \
+    case BP_VAR_ADDR:  bip_var_addr_call(); break; \
+    case BP_STR_ACC:   ; /* assignment by reference */ \
+    case BP_STR_ADDR:  bip_string_assignment_call(); break; \
+    case BP_FUNCTION:  bip_function_call(); DCD_NEXT; break; \
+    case BP_INCREMENT: ; /* same as decrement */ \
+    case BP_DECREMENT: bip_factor();  break; \
+    case BP_NEXT:      DCD_NEXT; bip_next_call(); break; \
+    case BP_FOR:       DCD_NEXT; bip_for_call(); break; \
+    case BP_IF:        DCD_NEXT; bip_if_call(); break; \
+    case BP_ELSE:      DCD_NEXT; bip_skip_block(); break; \
+    case BP_ENDIF:     DCD_NEXT; break; \
+    case BP_MEM_ACC:   bip_mem_assignment_call(); break; \
+    case BP_WHILE:     DCD_NEXT; bip_while_call(); break; \
+    case BP_BREAK:     --bip_fw_id; bip_break_call(); break; \
+    case BP_CONTINUE:  bip_continue_call(); break; \
+    case BP_IO:        DCD_NEXT; bip_io_set_call(); break; \
+    case BP_DELAY:     DCD_NEXT; BPM_DELAY(bip_eval(4)); break; \
+    case BP_PRINT:     DCD_NEXT; bip_print_call(); break; \
+    case BP_FILE:      bip_file_set_call(); break; \
+    case BP_PIPE:      bip_pipe_call(0); break; \
+    case BP_SERIAL:    bip_serial_call(); break; \
+    case BP_LTOA:      bip_ltoa_call(); break; \
+    case BP_RESTART:   bip_restart_call(); break; \
+    case BP_END:       bip_end_call(); break; \
     default: bip_error(dcd_ptr, BP_ERROR_STATEMENT); \
   }
 
 /* PRECEDENCE (1: > >= != == 2: + & >> 3: * / %) --------------------------- */
 static uint8_t bp_precedence(char c) {
   switch(c) {
-    case BP_MULT: case BP_DIV: case BP_MOD: return 3;
+    case BP_MULT: case BP_DIV: case BP_MOD: return 5;
     case BP_PLUS: case BP_MINUS: case BP_AND: case BP_OR:
-    case BP_XOR: case BP_L_SHIFT: case BP_R_SHIFT: return 2;
+    case BP_XOR: case BP_L_SHIFT: case BP_R_SHIFT: return 4;
     case BP_EQ: case BP_NOT_EQ: case BP_LT: case BP_GT:
-    case BP_LTOEQ: case BP_GTOEQ: case BP_LOGIC_AND: 
-    case BP_LOGIC_OR: return 1;
+    case BP_LTOEQ: case BP_GTOEQ: return 3;
+    case BP_LOGIC_AND: return 2;
+    case BP_LOGIC_OR:  return 1;
     default: return 0;
   }
+}
+
+static BP_VAR_T bp_apply(char op, BP_VAR_T a, BP_VAR_T b) {
+  switch(op) {
+    case BP_MULT: return a * b;
+    case BP_DIV:  if(!b) { 
+      bip_error(dcd_ptr, BP_ERROR_DIV_ZERO); 
+      return a; 
+    } return a / b;
+    case BP_MOD:  if(!b) { 
+      bip_error(dcd_ptr, BP_ERROR_DIV_ZERO); 
+      return a; 
+    } return a % b;
+    case BP_PLUS: return a + b;   
+    case BP_MINUS: return a - b;
+    case BP_AND: return a & b;   
+    case BP_OR: return a | b;   
+    case BP_XOR: return a ^ b;
+    case BP_L_SHIFT: return a << b; 
+    case BP_R_SHIFT: return a >> b;
+    case BP_EQ: return a == b;  
+    case BP_NOT_EQ: return a != b;
+    case BP_LT: return a < b;  
+    case BP_GT: return a > b;
+    case BP_LTOEQ: return a <= b; 
+    case BP_GTOEQ: return a >= b;
+    case BP_LOGIC_AND: return a && b; 
+    case BP_LOGIC_OR: return a || b;
+  }
+  return 0;
+}
+
+static BP_VAR_T bip_eval(uint8_t min) {
+  BP_VAR_T a = bip_factor();
+  uint8_t p;
+  while((p = bp_precedence(dcd_current)) >= min) {
+    char op = dcd_current; 
+    DCD_NEXT;
+    a = bp_apply(op, a, bip_eval(p + 1));
+  }
+  return a;
 }
 
 /* ASSIGN VALUE TO VARIABLE ------------------------------------------------ */
@@ -183,14 +224,14 @@ BP_FUN_T void bip_var_addr_call() {
     if(dcd_current == BP_VAR_ADDR && !bp_precedence(dcd_ptr[2])) {
       bip_variables[d] = bip_variables[dcd_ptr[1] - BP_OFFSET];
       DCD_NEXT;
-    } else bip_variables[d] = bip_relation();
+    } else bip_variables[d] = bip_eval(1);
   } else if(dcd_current == BP_FOR_ADDR) {
     DCD_NEXT;
     uint8_t bp_vac_for = *(dcd_ptr - 1) - BP_OFFSET;
-    bip_for_variables[bp_vac_for - 1] = bip_relation();
+    bip_for_variables[bp_vac_for - 1] = bip_eval(1);
   } else {
     BP_VAR_T bp_vac_acc = bip_access(BP_VAR_ACC);
-    BP_SET_VARIABLE(bp_vac_acc, bip_relation());
+    BP_SET_VARIABLE(bp_vac_acc, bip_eval(1));
   }
 }
 
@@ -247,7 +288,6 @@ void bip_init(
 ) {
   bip_program_start = program;
   bip_set_default();
-  memset(bip_n_cache, 0, sizeof bip_n_cache);
   memset(bip_i_cache, 0, sizeof bip_i_cache);
   DCD_INIT(program);
   bip_index_definitions(program);
@@ -298,7 +338,7 @@ BP_FUN_T BP_VAR_T bip_access(BP_VAR_T v) {
   if(dcd_current == BP_VAR_ADDR && !bp_precedence(dcd_ptr[2])) {
     v = bip_variables[dcd_ptr[1] - BP_OFFSET];
     DCD_NEXT;
-  } else v = bip_relation();
+  } else v = bip_eval(1);
   BP_EXPECT(BP_ACCESS_END);
   return v;
 }
@@ -324,8 +364,8 @@ BP_FUN_T BP_VAR_T bip_factor() {
       DCD_NEXT;
       v = *(dcd_ptr - 1) - BP_OFFSET;
       if(index) return v;
-      if(pre) bip_variables[v] += pre;
-      v = bip_variables[v];
+      if(pre != 0) BP_INCREMENT_VARIABLE(v, pre);
+      BP_GET_VARIABLE(v, v);
       break;
     case BP_STR_ADDR:
       DCD_NEXT;
@@ -337,13 +377,7 @@ BP_FUN_T BP_VAR_T bip_factor() {
       } else bip_return_type = BP_STR_ADDR;
       break;
     case BP_NUMBER: {
-      uint8_t h = ((uintptr_t)dcd_ptr >> 1) & (BP_CACHE - 1);
-      if(bip_n_cache[h].ptr == dcd_ptr) v = bip_n_cache[h].val;
-      else { 
-        v = BPM_ATOL(dcd_ptr); 
-        bip_n_cache[h].ptr = dcd_ptr; 
-        bip_n_cache[h].val = v; 
-      }
+      v = dcd_value; 
       BP_EXPECT(BP_NUMBER);
       break;
     }
@@ -355,7 +389,7 @@ BP_FUN_T BP_VAR_T bip_factor() {
       break;
     case BP_MEM_ACC: v = bip_memory[bip_access(BP_MEM_ACC)]; break;
     case BP_L_RPARENT:
-      DCD_NEXT; v = bip_relation(); BP_EXPECT(BP_R_RPARENT); break;
+      DCD_NEXT; v = bip_eval(1); BP_EXPECT(BP_R_RPARENT); break;
     case BP_FUNCTION: v = bip_function_call(); DCD_NEXT; break;
     case BP_FILE: v = bip_file_get_call(); break;
     case BP_IO: v = bip_io_get_call(); break;
@@ -371,50 +405,6 @@ BP_FUN_T BP_VAR_T bip_factor() {
   return (bitwise_not) ? ~v : v;
 };
 
-static BP_VAR_T bp_apply(char op, BP_VAR_T a, BP_VAR_T b) {
-  switch(op) {
-    case BP_MULT: return a * b;
-    case BP_DIV:  if(!b) { 
-      bip_error(dcd_ptr, BP_ERROR_DIV_ZERO); 
-      return a; 
-    } return a / b;
-    case BP_MOD:  if(!b) { 
-      bip_error(dcd_ptr, BP_ERROR_DIV_ZERO); 
-      return a; 
-    } return a % b;
-    case BP_PLUS: return a + b;   
-    case BP_MINUS: return a - b;
-    case BP_AND: return a & b;   
-    case BP_OR: return a | b;   
-    case BP_XOR: return a ^ b;
-    case BP_L_SHIFT: return a << b; 
-    case BP_R_SHIFT: return a >> b;
-    case BP_EQ: return a == b;  
-    case BP_NOT_EQ: return a != b;
-    case BP_LT: return a < b;  
-    case BP_GT: return a > b;
-    case BP_LTOEQ: return a <= b; 
-    case BP_GTOEQ: return a >= b;
-    case BP_LOGIC_AND: return a && b; 
-    case BP_LOGIC_OR: return a || b;
-  }
-  return 0;
-}
-
-static BP_VAR_T bip_eval(uint8_t min) {
-  BP_VAR_T a = bip_factor();
-  uint8_t p;
-  while((p = bp_precedence(dcd_current)) >= min) {
-    char op = dcd_current; 
-    DCD_NEXT;
-    a = bp_apply(op, a, bip_eval(p + 1));
-  }
-  return a;
-}
-
-BP_FUN_T BP_VAR_T bip_term()       { return bip_eval(3); }
-BP_FUN_T BP_VAR_T bip_expression() { return bip_eval(2); }
-BP_FUN_T BP_VAR_T bip_relation()   { return bip_eval(1); }
 
 /* HANDLE STRING CONCATENATION ---------------------------------------------- */
 BP_FUN_T void bip_string_concat(char *s) {
@@ -423,7 +413,7 @@ BP_FUN_T void bip_string_concat(char *s) {
     int ci = -1;
     if(bip_ignore(BP_STR_ADDR)) ci = *(dcd_ptr - 1) - BP_OFFSET;
     else if(bip_ignore(BP_STR_ACC)) { 
-      ci = bip_expression(); 
+      ci = bip_eval(4); 
       BP_EXPECT(BP_ACCESS_END); 
     } else if(dcd_current == BP_STRING) {
       if(!decoder_string(s + o, BP_STRING_MAX - o)) 
@@ -479,7 +469,7 @@ void bip_print_call() {
     } else if(bip_ignore(BP_CURSOR)) {
       BP_SYS_EXPRESSION_2(BPM_PRINT_CURSOR);
     } else {
-      v = bip_relation();
+      v = bip_eval(1);
       if(bip_return_type == BP_STR_ADDR)
         BPM_PRINT_WRITE(bip_strings[v]);
       else if(is_char) BPM_PRINT_WRITE((char)v);
@@ -514,7 +504,7 @@ BP_FUN_T void bip_skip_block() {
 
 /* IF ---------------------------------------------------------------------- */
 BP_FUN_T void bip_if_call() {
-  if((BP_VAR_T)(bip_relation()) > 0) return;
+  if((BP_VAR_T)(bip_eval(1)) > 0) return;
   bip_skip_block();
   if(dcd_current == BP_ELSE) DCD_NEXT;
 };
@@ -523,12 +513,12 @@ void bip_string_assignment_call() {
   int ci = BP_STRING_MAX, si;
   bool str_acc = (dcd_current == BP_STR_ACC);
   DCD_NEXT;
-  if(str_acc) { si = bip_expression(); BP_EXPECT(BP_ACCESS_END); }
+  if(str_acc) { si = bip_eval(4); BP_EXPECT(BP_ACCESS_END); }
   else si = *(dcd_ptr - 1) - BP_OFFSET;
   if(dcd_current == BP_ACCESS) ci = bip_access(BP_ACCESS);
   if(ci != BP_STRING_MAX) {
     if(bip_ignore(BP_STRING)) bip_strings[si][ci] = (char)(*(dcd_ptr - 2));
-    else bip_strings[si][ci] = (uint8_t)bip_expression();
+    else bip_strings[si][ci] = (uint8_t)bip_eval(4);
     return;
   }
   if(dcd_current == BP_STRING) { 
@@ -538,7 +528,7 @@ void bip_string_assignment_call() {
   int src = -1;
   if(bip_ignore(BP_STR_ADDR)) src = *(dcd_ptr - 1) - BP_OFFSET;
   else if(bip_ignore(BP_STR_ACC)) { 
-    src = bip_expression(); 
+    src = bip_eval(4); 
     BP_EXPECT(BP_ACCESS_END); 
   }
   if(src >= 0) {
@@ -553,7 +543,7 @@ void bip_string_assignment_call() {
 /* GENERAL PURPOSE MEMORY ASSIGNMENT --------------------------------------- */
 void bip_mem_assignment_call() {
   BP_VAR_T i = bip_access(BP_MEM_ACC);
-  if((i >= 0) && (i < BP_MEM_SIZE)) bip_memory[i] = bip_expression();
+  if((i >= 0) && (i < BP_MEM_SIZE)) bip_memory[i] = bip_eval(4);
   else bip_error(dcd_ptr, BP_ERROR_MEM_SET);
 };
 
@@ -571,7 +561,7 @@ BP_FUN_T BP_VAR_T bip_function_call() {
       // Stash global variabile value
       BP_GET_VARIABLE(v, bip_functions[bip_fn_id].params[i].value);
       // Set global variable with parameter value
-      if(r) BP_SET_VARIABLE(v, bip_relation());
+      if(r) BP_SET_VARIABLE(v, bip_eval(1));
       DCD_IGNORE(BP_COMMA, r);
     } while(++i < BP_PARAMS);
   }
@@ -589,7 +579,7 @@ BP_FUN_T BP_VAR_T bip_function_call() {
   BP_VAR_T rel = 0;
   bool return_type = dcd_current == BP_RETURN;
   DCD_NEXT;
-  if(return_type) rel = bip_relation();
+  if(return_type) rel = bip_eval(1);
   bip_fn_id--;
   for(uint8_t i = 0; i < BP_PARAMS; i++) {
     if(bip_functions[bip_fn_id].params[i].id == BP_VARIABLES) break;
@@ -626,9 +616,9 @@ void bip_for_call() {
   uint8_t vi = *(dcd_ptr - 1) - BP_OFFSET;
   BP_VAR_T l, v;
   if(bip_fw_id < BP_CYCLE_DEPTH) {
-    v = bip_expression();
+    v = bip_eval(4);
     BP_EXPECT(BP_COMMA);
-    if((l = bip_expression()) == v) {
+    if((l = bip_eval(4)) == v) {
       bip_continue_call();
       DCD_NEXT;
       return;
@@ -636,7 +626,7 @@ void bip_for_call() {
     bip_for_variables[vi] = v;
     bip_cycles[bip_fw_id].var_id = vi;
     bip_cycles[bip_fw_id].to = l;
-    if(bip_ignore(BP_COMMA)) bip_cycles[bip_fw_id].step = bip_relation();
+    if(bip_ignore(BP_COMMA)) bip_cycles[bip_fw_id].step = bip_eval(1);
     else bip_cycles[bip_fw_id].step = (v < l) ? 1 : -1;
     bip_cycles[bip_fw_id++].address = dcd_ptr;
   } else bip_error_fun(dcd_ptr, BP_ERROR_FOR_MAX);
@@ -648,14 +638,18 @@ BP_FUN_T void bip_next_call() {
     if(bip_cycles[bip_fw_id - 1].var_id == BP_VARIABLES) {
       char *bp_while_next_addr = dcd_ptr;
       DCD_GOTO(bip_cycles[bip_fw_id - 1].address);
-      if(bip_relation() <= 0) {
+      if(bip_eval(1) <= 0) {
         DCD_GOTO(bp_while_next_addr);
         bip_fw_id--;
       }
     } else {
       uint8_t bp_next_addr = bip_cycles[bip_fw_id - 1].var_id;
       bip_for_variables[bp_next_addr] += bip_cycles[bip_fw_id - 1].step;
-      if(bip_for_variables[bp_next_addr] != bip_cycles[bip_fw_id - 1].to) {
+      if(
+        bip_cycles[bip_fw_id - 1].step > 0 ? 
+          bip_for_variables[bp_next_addr] < bip_cycles[bip_fw_id - 1].to : 
+          bip_for_variables[bp_next_addr] > bip_cycles[bip_fw_id - 1].to
+      ) {
         DCD_GOTO(bip_cycles[bip_fw_id - 1].address);
       } else bip_cycles[--bip_fw_id].var_id = BP_VARIABLES;
     }
@@ -665,7 +659,7 @@ BP_FUN_T void bip_next_call() {
 /* WHILE ------------------------------------------------------------------- */
 void bip_while_call() {
   char *start = dcd_ptr;
-  if(bip_relation() > 0) {
+  if(bip_eval(1) > 0) {
     if(bip_fw_id < BP_CYCLE_DEPTH) {
       bip_cycles[bip_fw_id++].address = start;
     } else bip_error(dcd_ptr, BP_ERROR_WHILE_MAX);
@@ -678,7 +672,7 @@ BP_VAR_T bip_adc_call() {
   char c = dcd_current;
   if(c == BP_READ) {
     DCD_NEXT;
-    BP_VAR_T p = bip_expression();
+    BP_VAR_T p = bip_eval(4);
     return BPM_AREAD(p);
   } return 0;
 };
@@ -686,7 +680,7 @@ BP_VAR_T bip_adc_call() {
 BP_VAR_T bip_io_get_call() {
   DCD_NEXT;
   BP_EXPECT(BP_READ);
-  BP_VAR_T v = bip_expression();
+  BP_VAR_T v = bip_eval(4);
   return BPM_IO_READ(v);
 };
 
@@ -791,7 +785,7 @@ BP_VAR_T bip_atol_call(BP_VAR_T v) {
 
 void bip_ltoa_call() {
   DCD_NEXT;
-  BP_VAR_T v = bip_relation(), s = 0;
+  BP_VAR_T v = bip_eval(1), s = 0;
   BP_EXPECT(BP_COMMA);
   if(dcd_current == BP_STR_ACC) s = bip_access(BP_STR_ACC);
   else {
@@ -800,13 +794,13 @@ void bip_ltoa_call() {
   }
   if((s < 0) || (s >= BP_STRINGS)) 
     bip_error(dcd_ptr, BP_ERROR_STRING_GET);
-  if(bip_ignore(BP_COMMA)) BPM_LTOA(v, bip_strings[s], bip_relation());
+  if(bip_ignore(BP_COMMA)) BPM_LTOA(v, bip_strings[s], bip_eval(1));
   BPM_LTOA(v, bip_strings[s], 0);
 };
 
 /* RANDOM CALL (Expects one parameter: the exclusive maximum value) -------- */
 BP_VAR_T bip_random_call() {
-  BP_VAR_T a = bip_expression(), b = BPM_RANDOM(a);
+  BP_VAR_T a = bip_eval(4), b = BPM_RANDOM(a);
   return b;
 };
 
@@ -830,7 +824,7 @@ BP_VAR_T bip_pipe_call(BP_VAR_T v) {
   if(dcd_current == BP_WRITE) {
     BP_READ_OR_ABORT_IF_OOB(v, BP_PIPES_MAX, BP_ERROR_PIPE_MAX);
     BP_EXPECT(BP_COMMA);
-    return BPM_PIPE_WRITE(bip_pipes[v].pipe, bip_expression());
+    return BPM_PIPE_WRITE(bip_pipes[v].pipe, bip_eval(4));
   }
   if(dcd_current == BP_CLOSE) {
     BP_READ_OR_ABORT_IF_OOB(v, BP_PIPES_MAX, BP_ERROR_PIPE_MAX);

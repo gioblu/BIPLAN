@@ -123,8 +123,8 @@
   #define BP_INCLUDE_PATH_MAX 256
 #endif
 
-/* Maximum length cache for literal numbers and if else  ------------------- */
+/* Maximum length of cache for if else statements --------------------------- */
 
 #ifndef BP_CACHE
-  #define BP_CACHE 16
+  #define BP_CACHE 64
 #endif
