@@ -54,7 +54,7 @@ function progress_draw($value, $width, locals: $filled, $i, $perc, $phase)
   next
 
   $perc = ($value * 100) / 100
-  print PROGRESS_SUFFIX, " ", $perc, "% "
+  print PROGRESS_SUFFIX, " ", $perc, "% \n"
 done
 
 // Complete the bar and advance to end
