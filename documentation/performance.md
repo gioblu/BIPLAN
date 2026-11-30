@@ -18,115 +18,116 @@
 
 The table below contains the results of the [benchmarks](/examples/LINUX/benchmarks/) developed to compare 20 different programs implemented in BIPLAN and Python:
 
-| Language | Bytecode size | Compilation | Interpretation | Startup |
-| -------- | ------------- | ----------- | -------------- | ------- |
-| BIPLAN   | 1.12KB        | 431.58ms    | 2366.70ms      | 7ms     |
-| Python   | 8.17KB        | 1631.59ms   | 3172.99ms      | 48ms    |
+| Language | Bytecode size | Compilation | Interpretation |
+| -------- | ------------- | ----------- | -------------- |
+| BIPLAN   | 1.12KB        | 347.65ms    | 1562.79ms      |
+| Python   | 8.17KB        | 2125.11ms   | 1844.24ms      |
 
-1. The BIP bytecode format is **7.32 times more compact** than python's `pyc`
-2. `biplan` compiles **3.7 times faster** than `python3`
-3. `biplan` starts up **6.8 times faster** than `python3`
-3. `biplan` interprets **1.3 times faster** than `python3`
+1. The BIP bytecode format is **8.13 times more compact** than python's `pyc`
+2. `biplan` compiles **6.11 times faster** than `python3`
+3. `biplan` interprets **1.18 times faster** than `python3`
 
 BIPLAN is more efficient than Python and many other interpreted languages. It is particularry well suited for applications that require very fast startup time, efficiency, minimal resource footprint and small binary sizes.
 
 When `biplan` is compiled using the target `fast` it is around 30 times faster than python and will compile to bip bytecode that is around 7 times more compact than pyc. To determine the performance of `biplan` I have implemented [benchmarks](/examples/LINUX/benchmarks/) that compare the compilation time and footprint of 20 different programs implemented in BIPLAN and Python, this is the output on my machine:
 
 ```
- ______________________________________________________________________
-|                                       |                |             |
-| Benchmark: Compilation time           | biplan compile | python3     |
-|_______________________________________|________________|_____________|
-|                                       |                |             |
-|  1. Hello world!                      | 18.07ms        | 210.54ms    |
-|  2. For loop incrementing global      | 17.62ms        | 69.06ms     |
-|  3. For loop nested if                | 17.87ms        | 69.90ms     |
-|  4. For prints index                  | 17.66ms        | 69.60ms     |
-|  5. While loop incrementing global    | 25.53ms        | 79.40ms     |
-|  6. While increment and break         | 18.96ms        | 68.59ms     |
-|  7. Read elapsed time cyclically      | 17.86ms        | 69.72ms     |
-|  8. Get size of string                | 18.02ms        | 71.99ms     |
-|  9. Check if numeric                  | 34.97ms        | 69.32ms     |
-| 10. Basic math operations             | 23.40ms        | 82.58ms     |
-| 11. Bitwise operations                | 17.75ms        | 70.24ms     |
-| 12. Bitshift operations               | 18.43ms        | 69.51ms     |
-| 13. Function call within condition    | 19.29ms        | 69.93ms     |
-| 14. Function calls another function   | 19.00ms        | 70.61ms     |
-| 15. Function leap year                | 17.71ms        | 70.12ms     |
-| 16. Write character of string         | 19.17ms        | 69.50ms     |
-| 17. Read character of string          | 17.78ms        | 69.37ms     |
-| 18. For computing prime numbers       | 37.35ms        | 67.91ms     |
-| 19. Non-recursive fibonacci           | 17.93ms        | 70.75ms     |
-| 20. Factorial 20                      | 17.30ms        | 74.12ms     |
-| 21. Pipes                             | 19.91ms        | 68.81ms     |
-|_______________________________________|________________|_____________|
-                                          431.58ms         1631.59ms
+ ___________________________________________________________________
+|                                       |             |             |
+| Benchmark: Compilation time           |     bcc     |   python3   |
+|_______________________________________|_____________|_____________|
+|                                       |             |             |
+|  1. Hello world!                      | 15.18ms     | 235.22ms    |
+|  2. For loop incrementing global      | 14.74ms     | 94.99ms     |
+|  3. For loop nested if                | 15.07ms     | 92.73ms     |
+|  4. For prints index                  | 15.01ms     | 97.97ms     |
+|  5. While loop incrementing global    | 14.69ms     | 90.34ms     |
+|  6. While increment and break         | 17.70ms     | 96.47ms     |
+|  7. Read elapsed time cyclically      | 14.64ms     | 93.01ms     |
+|  8. Get size of string                | 14.72ms     | 95.04ms     |
+|  9. Check if numeric                  | 19.56ms     | 92.12ms     |
+| 10. Basic math operations             | 14.66ms     | 94.42ms     |
+| 11. Bitwise operations                | 17.56ms     | 94.17ms     |
+| 12. Bitshift operations               | 17.07ms     | 94.82ms     |
+| 13. Function call within condition    | 15.50ms     | 93.66ms     |
+| 14. Function calls another function   | 14.74ms     | 91.42ms     |
+| 15. Function leap year                | 14.80ms     | 93.15ms     |
+| 16. Write character of string         | 19.69ms     | 97.75ms     |
+| 17. Read character of string          | 17.95ms     | 98.05ms     |
+| 18. For computing prime numbers       | 23.96ms     | 99.22ms     |
+| 19. Non-recursive fibonacci           | 18.46ms     | 95.13ms     |
+| 20. Factorial 20                      | 17.57ms     | 94.88ms     |
+| 21. Pipes                             | 14.37ms     | 90.56ms     |
+|_______________________________________|_____________|_____________|
+                                          347.65ms     2125.11ms
 
-biplan is 3.78 times faster than python3 compile.
+bcc compiles 6.11 times faster than python3.
+
 
  _________________________________________________________________
 |                                      |             |            |
 | Benchmark: Bytecode size             |  bip size   |  pyc size  |
 |______________________________________|_____________|____________|
 |                                      |             |            |
-|  1. Hello world!                     | 26B         | 279B       |
+|  1. Hello world!                     | 28B         | 276B       |
 |  2. For loop incrementing global     | 21B         | 328B       |
-|  3. For loop nested if               | 26B         | 303B       |
-|  4. For prints index                 | 18B         | 299B       |
-|  5. While loop incrementing global   | 21B         | 308B       |
-|  6. While increment and break        | 20B         | 272B       |
-|  7. Read elapsed time cyclically     | 21B         | 361B       |
-|  8. Get size of string               | 40B         | 307B       |
-|  9. Check if numeric                 | 110B        | 323B       |
-| 10. Basic math operations            | 60B         | 381B       |
-| 11. Bitwise operations               | 53B         | 369B       |
-| 12. Bitshift operations              | 30B         | 303B       |
-| 13. Function call within condition   | 75B         | 464B       |
-| 14. Function calls another function  | 92B         | 607B       |
-| 15. Function leap year               | 72B         | 536B       |
-| 16. Write character of string        | 68B         | 323B       |
-| 17. Read character of string         | 71B         | 322B       |
-| 18. For computing prime numbers      | 106B        | 520B       |
-| 19. Non-recursive fibonacci          | 61B         | 565B       |
-| 20. Factorial 20                     | 47B         | 491B       |
-| 21. Pipes                            | 105B        | 702B       |
+|  3. For loop nested if               | 26B         | 319B       |
+|  4. For prints index                 | 18B         | 296B       |
+|  5. While loop incrementing global   | 21B         | 294B       |
+|  6. While increment and break        | 20B         | 274B       |
+|  7. Read elapsed time cyclically     | 21B         | 364B       |
+|  8. Get size of string               | 40B         | 299B       |
+|  9. Check if numeric                 | 53B         | 339B       |
+| 10. Basic math operations            | 60B         | 400B       |
+| 11. Bitwise operations               | 53B         | 388B       |
+| 12. Bitshift operations              | 30B         | 311B       |
+| 13. Function call within condition   | 75B         | 466B       |
+| 14. Function calls another function  | 92B         | 605B       |
+| 15. Function leap year               | 72B         | 553B       |
+| 16. Write character of string        | 68B         | 314B       |
+| 17. Read character of string         | 71B         | 313B       |
+| 18. For computing prime numbers      | 49B         | 508B       |
+| 19. Non-recursive fibonacci          | 61B         | 554B       |
+| 20. Factorial 20                     | 47B         | 488B       |
+| 21. Pipes                            | 105B        | 697B       |
 |______________________________________|_____________|____________|
-| Total footprint                      | 1.12KB      | 8.17KB     |
+| Total footprint                      | 1.01KB      | 8.19KB     |
 |______________________________________|_____________|____________|
 
-Footprint: bip is 7.32 times smaller than pyc.
+bip bytecode is 8.13 times more compact than pyc.
 ```
 
 When `biplan` is compiled using the target `fast` it interprets bip bytecode 1.3 times faster than python. To determine the performance of BIPLAN I have implemented [benchmarks](/examples/LINUX/benchmarks/) that compare the execution time of 20 different programs implemented in BIPLAN and Python, this is the output on my machine:
 
 ```
- ________________________________________________________________________________
-|                                       |             |             |            |
-| Benchmark: Interpretation time        |  BIPLAN     |  Python     | Iterations |
-|_______________________________________|_____________|_____________|____________|
-|                                       |             |             |            |
-|  1. Hello world!                      | 81.55ms     | 135.89ms    | 100000     |
-|  2. For loop incrementing global      | 9.62ms      | 71.17ms     | 100000     |
-|  3. For loop nested if                | 18.44ms     | 74.04ms     | 100000     |
-|  4. For prints index                  | 73.19ms     | 158.94ms    | 100000     |
-|  5. While loop incrementing global    | 18.86ms     | 69.60ms     | 10000      |
-|  6. While increment and break         | 24.60ms     | 68.55ms     | 10000      |
-|  7. Read elapsed time cyclically      | 15.63ms     | 87.61ms     | 100000     |
-|  8. Get size of string                | 13.14ms     | 76.14ms     | 100000     |
-|  9. Check if numeric                  | 54.20ms     | 71.54ms     | 100000     |
-| 10. Basic math operations             | 41.68ms     | 122.57ms    | 100000     |
-| 11. Bitwise operations                | 39.43ms     | 113.40ms    | 100000     |
-| 12. Bitshift operations               | 22.83ms     | 77.33ms     | 100000     |
-| 13. Function call within condition    | 46.56ms     | 86.55ms     | 100000     |
-| 14. Function calls another function   | 58.78ms     | 98.93ms     | 100000     |
-| 15. Function leap year                | 75.26ms     | 97.41ms     | 100000     |
-| 16. Write character of string         | 22.30ms     | 83.99ms     | 100000     |
-| 17. Read character of string          | 316.75ms    | 227.03ms    | 100000     |
-| 18. For computing prime numbers       | 746.80ms    | 725.51ms    | 100000     |
-| 19. Non-recursive fibonacci           | 534.39ms    | 482.48ms    | 100000     |
-| 20. Factorial 20                      | 152.60ms    | 244.22ms    | 100000     |
-|_______________________________________|_____________|_____________|____________|
-                                          2366.70ms     3172.99ms
+ ___________________________________________________________________
+|                                       |             |             |
+| Benchmark: Interpretation speed       | biplan      | python3     |
+|_______________________________________|_____________|_____________|
+|                                       |             |             |
+|  1. Hello world!                      | 20.82ms     | 72.28ms     |
+|  2. For loop incrementing global      | 8.86ms      | 38.81ms     |
+|  3. For loop nested if                | 15.26ms     | 41.47ms     |
+|  4. For prints index                  | 17.00ms     | 79.45ms     |
+|  5. While loop incrementing global    | 13.30ms     | 38.32ms     |
+|  6. While increment and break         | 15.81ms     | 40.45ms     |
+|  7. Read elapsed time cyclically      | 14.49ms     | 54.38ms     |
+|  8. Get size of string                | 11.01ms     | 45.41ms     |
+|  9. Check if numeric                  | 52.85ms     | 50.56ms     |
+| 10. Basic math operations             | 41.65ms     | 76.33ms     |
+| 11. Bitwise operations                | 31.42ms     | 68.73ms     |
+| 12. Bitshift operations               | 17.10ms     | 45.00ms     |
+| 13. Function call within condition    | 23.94ms     | 48.23ms     |
+| 14. Function calls another function   | 32.91ms     | 53.85ms     |
+| 15. Function leap year                | 66.16ms     | 65.52ms     |
+| 16. Write character of string         | 21.65ms     | 54.55ms     |
+| 17. Read character of string          | 212.98ms    | 146.17ms    |
+| 18. For computing prime numbers       | 496.91ms    | 407.24ms    |
+| 19. Non-recursive fibonacci           | 315.40ms    | 227.60ms    |
+| 20. Factorial 20                      | 125.53ms    | 143.96ms    |
+| 21. Pipes                             | 7.66ms      | 45.86ms     |
+|_______________________________________|_____________|_____________|
+                                          1562.79ms     1844.24ms
 
-BIPLAN is 1.34 times faster than Python.
+biplan is 1.18 times faster than python3.
 ```
