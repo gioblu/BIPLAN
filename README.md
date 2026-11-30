@@ -87,7 +87,8 @@ Once done see:
 
 - [How to build it on Linux](/examples/LINUX/biplan-interpreter/)
 - [Linux examples](/examples/LINUX/)
-- [Visual Studio Code BIPLAN syntax highlighting](https://github.com/gioblu/BIPLAN-vscode)
+- [BIPLAN syntax highlighting for Visual Studio Code](https://github.com/gioblu/BIPLAN-vscode)
+- [BIPLAN syntax highlighting for nano](src/utils/nano/README.md)
 
 ### Quickstart
 The following commands clone this repository, compile `biplan`, and execute the `fib.biplan` example to verify everything is working as expected:

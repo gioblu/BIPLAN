@@ -4,6 +4,7 @@ include "/usr/local/BIPLAN/strings.biplan"
 
 @i = 0
 while size args[@i]
+
   @weathercode = 0
   :city = ""
   :city_encoded = ""
@@ -43,7 +44,8 @@ while size args[@i]
 
   print char LF
 
-  print args[@i], " "
+  print "| ", args[@i], " | "
+  print "weather code: ", :weather_code, " "
   if @weathercode == 0 print "☀️" end
   if @weathercode == 1 print "🌤️" end
   if @weathercode == 2 print "⛅" end
@@ -55,11 +57,10 @@ while size args[@i]
   if (@weathercode >= 85) && (@weathercode <= 86) print "🌨️" end
   if @weathercode == 95 print "🌩️" end
   if @weathercode == 99 print "⛈️" end
-  print "  ", :weather_code
-  print " 🌡 ", :temperature, " °C"
-  print " 🍃 ", :wind_speed, " km/h"
-  if :is_day[0] == '1' print " 🌇 " else print " 🌃 " end
-  print :time
+  print " | 🌡 ", :temperature, " °C"
+  print " | 🍃 ", :wind_speed, " km/h "
+  if :is_day[0] == '1' print "| 🌇 " else print "| 🌃 " end
+  print :time, " |"
   ++@i
 next
 print char LF

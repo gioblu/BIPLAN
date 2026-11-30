@@ -3,10 +3,10 @@
 
 include "/usr/local/BIPLAN/ansi.biplan"
 
-macro PROGRESS_FILL    "■"
-macro PROGRESS_EMPTY   " "
-macro PROGRESS_PREFIX  "["
-macro PROGRESS_SUFFIX  "]"
+macro PROGRESS_FILL    "█"
+macro PROGRESS_EMPTY   "░"
+macro PROGRESS_PREFIX  "▐"
+macro PROGRESS_SUFFIX  "▌"
 macro PROGRESS_PHASE_1 "|"
 macro PROGRESS_PHASE_2 "/"
 macro PROGRESS_PHASE_3 "-"
