@@ -1,26 +1,31 @@
-## Syntax highlighting for BIP
+## Syntax highlighting for BIP bytecode
 
 syntax bip "\.bip$"
 header "^#!.*bip"
-magic "BIP script"
 
-# Operators
-color red "C|S|Q|A|T|H|I|K|L|>|<"
-# Reserved words.
-color yellow "B|c|f|r|w|\!|\;|F|@|\?|b"
-# System function
-color brightyellow "\p|o|J|y|D|a|e|E|j|M|q|R|z|g|m|s|k|x|Y|Z|W|X|t"
 # Numbers
-color green "[0-9]"
-# Global variables
-color brightblue "}."
-# Function definitions
+color green "[0-9]+"
+
+# Arithmetic / logic / comparison operators
+color red "[+*/%<>&|^`-]|A|C|H|I|K|L|N|O|Q|T"
+
+# Indirect access  :[  @[  mem[
+color red "S|U|V"
+
+# Control flow and block delimiters
+color yellow "!|;|@|B|F|c|d|f|r|w|x|z|\?"
+
+# System functions
+color brightyellow "D|E|J|M|R|W|X|Y|Z|a|b|e|g|h|k|m|o|p|q|y"
+
+# Punctuation
+color magenta "[(),]" "\[" "\]"
+
+# Two-character address tokens (must follow the single-character rules)
+color brightblue "}." "#."
 color cyan "f."
-# For variables
-color brightblue "#."
-# Strings variables
-color blue ":."
+color brightcyan "~."
+color blue "{."
 
-# Strings, double-quoted.
-color brightgreen ""([^"]|\\")*""
-
+# Strings last, so letters inside literals are not recoloured
+color brightgreen ""([^"]|\\.)*""

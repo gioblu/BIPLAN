@@ -1,32 +1,35 @@
-## Syntax highlighting for Ruby.
+## Syntax highlighting for BIPLAN
 
 syntax biplan "\.biplan$"
 header "^#!.*biplan"
-magic "BIPLAN script"
 comment "//"
 
 # Numbers
-color green "[0-9]"
-# Global variables
-color brightblue "\<[A-Z]+[A-Z_a-z]*|(\@)[A-Z_a-z]+"
-# Parameters
-color brightblue "\<[A-Z]+[A-Z_a-z]*|(\$)[A-Z_a-z]+"
-# Strings variables
-color brightblue "\<[A-Z]+[A-Z_a-z]*|(\:)[A-Z_a-z]+"
-# For variables
-color brightblue "\<[A-Z]+[A-Z_a-z]*|(\#)[A-Z_a-z]+"
-# Reserved words.
-color yellow "\<(break|continue|function|return|while|else|next|end|true|false|for|if|char)\>"
-# System function
-color brightyellow "\<(print|file|adc|args|cursor|delay|include|index|input|io|millis|number|numeric|random|restart|serial|size|sqrt|string|system|stop|open|close|write|read)\>"
-# Strings, double-quoted.
-color brightgreen ""([^"]|\\")*""
-# ""([^"]|\\").*"|%[QW]?(\{[^}]*\}|\([^)]*\)|<[^>]*>|\[[^]]*\]|\$[^$]*\$|\^[^^]*\^|![^!]*!)"
-# Strings, single-quoted.
-color green "'([^']|\\')*'|%[qw](\{[^}]*\}|\([^)]*\)|<[^>]*>|\[[^]]*\]|\$[^$]*\$|\^[^^]*\^|![^!]*!)"
+color green "\<[0-9]+\>"
 
-# Comments.
-color magenta "//([^{#].*|$)"
+# Macros (ALL_CAPS)
+color cyan "\<[A-Z_][A-Z0-9_]*\>"
 
-# Some common markers.
-color brightcyan "XXX|TODO|FIXME|\?\?\?"
+# Variables: @ global, $ parameter, : string, # for-variable
+color brightblue "[@:$#][A-Za-z0-9_]+"
+
+# Constants
+color brightgreen "\<(true|false|HIGH|LOW|INPUT|OUTPUT|CR|LF|EOF)\>"
+
+# Control keywords
+color yellow "\<(if|else|end|for|while|next|to|step|break|continue|function|return|done|locals|macro|stop|restart|not)\>"
+
+# System functions
+color brightyellow "\<(adc|args|char|cursor|delay|file|include|index|input|io|mem|millis|number|numeric|pipe|print|random|serial|size|string|system|open|read|write|close)\>"
+
+# Character constants
+color brightcyan "'([^']|\\.)'"
+
+# Strings
+color brightgreen ""([^"]|\\.)*""
+
+# Comments
+color magenta "//.*"
+
+# Markers
+color brightred "\<(TODO|FIXME|XXX)\>"
