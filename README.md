@@ -2,14 +2,14 @@
 ## BIPLAN CR.1
 BIPLAN CR.1 (Bytecoded Interpreted Programming Language) is an experimental interpreted language designed for microcontrollers and real-time operating systems. Both the interpreter and the compiler fit in less than 48KB of program memory and are implemented in less than 2,000 lines of code. BIPLAN is simple, portable, modern, efficient, yet small enough to run on microcontrollers and vintage computers.
 
-| Programming language | Compiler | Interpreter | Minimum requirements |
-| -------------------- | -------- | ----------- |-------------------- |
-| TinyBasicPlus        |    no (interprets source)    |     yes     | 11KB ROM,  1KB RAM  |
-| BIPLAN               |    yes    |     yes     | 48KB ROM,  5KB RAM  |
-| Wasm3                |    no (interprets bytecode)   |     yes     | 64kB ROM, 10KB RAM  |
-| Wren                 |    yes    |     yes     | 160KB ROM, 16KB RAM  |
-| Lua 5.2              |    yes    |     yes     | 175KB ROM, 64kB RAM  |
-| MicroPython          |    yes    |     yes     | 256KB ROM, 16KB RAM  |
+| Programming language | Minimum requirements |
+| -------------------- | -------------------- |
+| TinyBasicPlus        | 11KB ROM,  1KB RAM  |
+| BIPLAN               | 48KB ROM,  5KB RAM  |
+| Wasm3                | 64kB ROM, 10KB RAM  |
+| Wren                 | 160KB ROM, 16KB RAM  |
+| Lua 5.2              | 175KB ROM, 64kB RAM  |
+| MicroPython          | 256KB ROM, 16KB RAM  |
 
 BIPLAN implements a compact virtual architecture (BIP CR.1) that uses ASCII bytecode. It includes a serial interface, input-output ports, analog-to-digital and digital-to-analog converters, mono sound, text mode graphics, file handling and inter-process communication pipes.
 
