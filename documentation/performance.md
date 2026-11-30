@@ -63,7 +63,6 @@ When `biplan` is compiled using the target `fast` it is around 30 times faster t
 
 bcc compiles 6.11 times faster than python3.
 
-
  _________________________________________________________________
 |                                      |             |            |
 | Benchmark: Bytecode size             |  bip size   |  pyc size  |
