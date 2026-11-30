@@ -29,7 +29,7 @@ The table below contains the results of the [benchmarks](/examples/LINUX/benchma
 
 BIPLAN is more efficient than Python and many other interpreted languages. It is particularry well suited for applications that require very fast startup time, efficiency, minimal resource footprint and small binary sizes.
 
-When `biplan` is compiled using the target `fast` it is around 30 times faster than python and will compile to bip bytecode that is around 7 times more compact than pyc. To determine the performance of `biplan` I have implemented [benchmarks](/examples/LINUX/benchmarks/) that compare the compilation time and footprint of 20 different programs implemented in BIPLAN and Python, this is the output on my machine:
+When `biplan` is compiled using the target `fast` it is around 1.18 times faster than python and will compile to bip bytecode that is around 8.13 times more compact than pyc. To determine the performance of `biplan` I have implemented [benchmarks](/examples/LINUX/benchmarks/) that compare the compilation time and footprint of 20 different programs implemented in BIPLAN and Python, this is the output on my machine:
 
 ```
  ___________________________________________________________________
