@@ -24,13 +24,18 @@
 /* Maximum length of keywords ---------------------------------------------- */
 
 #ifndef BP_KEYWORD_MAX
-  #define BP_KEYWORD_MAX 20
+  #define BP_KEYWORD_MAX 100
 #endif
 
 /* Maximum amount of files ------------------------------------------------- */
 
 #ifndef BP_FILES_MAX
   #define BP_FILES_MAX 10
+#endif
+
+/* Maximum amount of pipes ------------------------------------------------- */
+#ifndef BP_PIPES_MAX
+  #define BP_PIPES_MAX 10
 #endif
 
 /* ASCII addresses offset (avoid the first 34 ASCII characters) ------------ */
@@ -114,4 +119,10 @@
 
 #ifndef BP_INCLUDE_PATH_MAX
   #define BP_INCLUDE_PATH_MAX 256
+#endif
+
+/* Maximum length of cache for if else statements --------------------------- */
+
+#ifndef BP_CACHE
+  #define BP_CACHE 64
 #endif

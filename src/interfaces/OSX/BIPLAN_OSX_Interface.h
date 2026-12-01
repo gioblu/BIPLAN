@@ -28,6 +28,10 @@
   #include <thread>
   #include <math.h>
   #include <stdio.h>
+  #include <termios.h>    // added: struct termios, B9600…, tcgetattr (serialOpen, keypress)
+  #include <stdint.h>     // added: uint32_t, int16_t, uint8_t
+  #include <stdbool.h>    // added: parity with LINUX (harmless in C++)
+  #include <iostream>     // added: std::cout in BPM_PRINT_WRITE
 
   #define OUTPUT 1
   #define INPUT 0
@@ -36,12 +40,6 @@
   #define INPUT_PULLUP 0x2
   #define LSBFIRST 1
   #define MSBFIRST 2
-
-  /* Maximum length of a number (represented as a string) ----------------- */
-
-  #ifndef BP_NUM_MAX
-    #define BP_NUM_MAX 20 // Handle 64 bits machine limit
-  #endif
 
   uint32_t micros();
 
@@ -147,7 +145,7 @@
   #endif
 
   #ifndef BPM_PRINT_WRITE
-    #define BPM_PRINT_WRITE(C) do { std::cerr << C; } while(0)
+    #define BPM_PRINT_WRITE(C) do { std::cout << C; } while(0)
   #endif
 
   #ifndef BPM_PRINT_CLEAR
@@ -184,6 +182,10 @@
 
   #ifndef BPM_INPUT_T
     #define BPM_INPUT_T int
+  #endif
+
+  #ifndef BPM_INPUT_GET
+    #define BPM_INPUT_GET(S) keypress()
   #endif
 
   #ifndef BPM_INPUT
