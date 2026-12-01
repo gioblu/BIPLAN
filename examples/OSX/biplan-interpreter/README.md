@@ -2,7 +2,7 @@
 The `biplan.cpp` file is a complete and ready to use BIPLAN compiler and interpreter.
 
 ### How to build it
-To build BIPLAN you only need a C++ compiler, which is provided by Xcode Command Line Tools. The benchmarks also use `curl` and `jq`:
+To build BIPLAN you only need a C++ compiler, which is provided by Xcode Command Line Tools, `jq` and `curl`:
 
 ```bash
 xcode-select --install
