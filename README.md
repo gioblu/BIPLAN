@@ -86,6 +86,7 @@ sudo apt-get update && sudo apt-get install -y g++ jq curl
 Once done see:
 
 - [How to build it on Linux](/examples/LINUX/biplan-interpreter/)
+- [How to build it on OSX](https://github.com/gioblu/BIPLAN/tree/master/examples/OSX/biplan-interpreter)
 - [Linux examples](/examples/LINUX/)
 - [BIPLAN syntax highlighting for Visual Studio Code](https://github.com/gioblu/BIPLAN-vscode)
 - [BIPLAN syntax highlighting for nano](src/utils/nano/README.md)
