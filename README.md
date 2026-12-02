@@ -5,7 +5,7 @@ BIPLAN CR.1 (Bytecoded Interpreted Programming Language) is an experimental inte
 | Programming language | Minimum requirements |
 | -------------------- | -------------------- |
 | TinyBasicPlus        | 11KB ROM,  1KB RAM  |
-| BIPLAN               | 24K ROM,  4KB RAM  |
+| BIPLAN               | 24KB ROM,  4KB RAM  |
 | Wasm3                | 64kB ROM, 10KB RAM  |
 | Wren                 | 160KB ROM, 16KB RAM  |
 | Lua 5.2              | 175KB ROM, 64kB RAM  |
