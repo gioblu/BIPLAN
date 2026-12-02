@@ -101,11 +101,10 @@
 /* Maximum length of a string. --------------------------------------------- */
 
 #ifndef BP_STRING_MAX
-  #define BP_STRING_MAX 20
+  #define BP_STRING_MAX 64
 #endif
 
 /* Maximum amount of nested cycles (for, while) ---------------------------- */
-
 #ifndef BP_CYCLE_DEPTH
   #define BP_CYCLE_DEPTH 10
 #endif
@@ -114,4 +113,16 @@
 
 #ifndef BP_INCLUDE_PATH_MAX
   #define BP_INCLUDE_PATH_MAX 50
+#endif
+
+/* Maximum amount of pipes (unimplemented on Arduino) ---------------------- */
+
+#ifndef BP_PIPES_MAX
+  #define BP_PIPES_MAX 1
+#endif
+
+/* If/else skip-cache entries (4 bytes each on AVR) ------------------------- */
+
+#ifndef BP_CACHE
+  #define BP_CACHE 16
 #endif
