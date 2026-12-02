@@ -1,11 +1,11 @@
 
 ## BIPLAN CR.1
-BIPLAN CR.1 (Bytecoded Interpreted Programming Language) is an experimental interpreted language designed for microcontrollers and real-time operating systems. Both the interpreter and the compiler fit in less than 48KB of program memory and are implemented in less than 2,000 lines of code. BIPLAN is simple, portable, modern, efficient, yet small enough to run on microcontrollers and vintage computers.
+BIPLAN CR.1 (Bytecoded Interpreted Programming Language) is an experimental interpreted language designed for microcontrollers and real-time operating systems. Both the interpreter and the compiler fit in less than 24KB of program memory and are implemented in less than 2,000 lines of code. BIPLAN is simple, portable, modern, efficient, yet small enough to run on microcontrollers and vintage computers.
 
 | Programming language | Minimum requirements |
 | -------------------- | -------------------- |
 | TinyBasicPlus        | 11KB ROM,  1KB RAM  |
-| BIPLAN               | 48KB ROM,  5KB RAM  |
+| BIPLAN               | 24K ROM,  4KB RAM  |
 | Wasm3                | 64kB ROM, 10KB RAM  |
 | Wren                 | 160KB ROM, 16KB RAM  |
 | Lua 5.2              | 175KB ROM, 64kB RAM  |
@@ -86,6 +86,7 @@ sudo apt-get update && sudo apt-get install -y g++ jq curl
 Once done see:
 
 - [How to build it on Linux](/examples/LINUX/biplan-interpreter/)
+- [How to build it on OSX](https://github.com/gioblu/BIPLAN/tree/master/examples/OSX/biplan-interpreter)
 - [Linux examples](/examples/LINUX/)
 - [BIPLAN syntax highlighting for Visual Studio Code](https://github.com/gioblu/BIPLAN-vscode)
 - [BIPLAN syntax highlighting for nano](src/utils/nano/README.md)
