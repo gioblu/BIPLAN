@@ -48,7 +48,7 @@ And then interpreted:
 ```
 102334155
 ```
-On my linux computer [`biplan`](examples/LINUX/biplan-interpreter/) interprets the program in around 34 microseconds.
+On my linux computer [`biplan`](examples/LINUX/biplan-interpreter/) interprets the program in around 6 microseconds.
 
 ### Performance
 
