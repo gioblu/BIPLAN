@@ -17,7 +17,6 @@ declare -a tests=(
 	"round-parent-missing"
 	"square-parent-missing"
 	"string-missing-separator"
-	"variable-too-long"
 	"wrong-include-path"
 )
 

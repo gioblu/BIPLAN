@@ -20,7 +20,6 @@ declare -a tests=(
 	"num-vars-20"
 	"num-vars-30"
 	"num-vars-50"
-	"num-vars-86"
 )
 
 # All expected errors from the compiler

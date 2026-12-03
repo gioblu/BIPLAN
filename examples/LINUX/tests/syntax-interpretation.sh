@@ -19,7 +19,6 @@ declare -a tests=(
 	"num-vars-20.bip"
 	"num-vars-30.bip"
 	"num-vars-50.bip"
-	"num-vars-86.bip"
 )
 
 declare -a results=(

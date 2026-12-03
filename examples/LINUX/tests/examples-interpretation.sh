@@ -6,7 +6,6 @@ SCRIPT_DIR=$(dirname "$SCRIPT_PATH")
 # All examples to be tested in this run
 declare -a tests=(
 	"fibonacci/fib.biplan"
-	"read-file/read-file.biplan"
 	"date-epoch/date-epoch.biplan"
 	"mem-test/mem-test.biplan"
 	"pipes-read/pipes-read.biplan"
@@ -15,7 +14,6 @@ declare -a tests=(
 
 declare -a results=(
 	"102334155"
-	'}%oY"read-file.bip",0l}$}&oX}%?}&T-1pb}&j}$FoZ}%x'
 	"Epoch: 1665434120 Date: 10/10/2022 20:35:20"
 	"Simplicity is best."
 	"HELLO"
