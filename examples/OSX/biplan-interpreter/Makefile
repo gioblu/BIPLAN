@@ -3,7 +3,7 @@ all:
 	g++ -I. -I ../../../src -std=c++17 biplan.cpp -o biplan -lm -g
 fast:
 	$(info BIPLAN compilation started! (target: fast))
-	g++ -I. -I ../../../src -std=c++17 biplan.cpp -o biplan -lm -O3 -DBIP_FAST -march=native -mtune=native -DBIP_DISPATCH_TABLE -flto -DNDEBUG -fno-exceptions
+	g++ -I. -I ../../../src -std=c++17 biplan.cpp -o biplan -lm -O3 -DBIP_FAST -march=native -mtune=native -flto -DNDEBUG -fno-exceptions
 compact:
 	$(info BIPLAN compilation started! (target: compact))
 	g++ -I. -I ../../../src -std=c++17 biplan.cpp -o biplan -lm -Os -ffunction-sections -fdata-sections -Wl,-dead_strip -Wl,-S

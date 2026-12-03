@@ -592,7 +592,8 @@ char *bcc_compile_include(char *prog, char *pos) {
   uint32_t result;
   char *p = strstr(pos, BP_INCLUDE_DEF_HUMAN);
   if(!p || !*p) return NULL;
-  if(bcc_in_string(pos, p)) return bcc_compile_include(prog, p + 1);
+  if(bcc_in_string(pos, p)) 
+    return bcc_compile_include(prog, p + 1);
   if(!bcc_parse_include_path(p, include_path, true))
     return bcc_compile_include(prog, p + 1);
   if(bcc_include_dupe(prog, p + strlen(BP_INCLUDE_DEF_HUMAN), include_path))
