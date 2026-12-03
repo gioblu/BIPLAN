@@ -1,14 +1,21 @@
 
-#include "BCC.h"
-#include "BIPLAN.h"
-
-BCC compiler;
-
+#include "BIPLAN.c"
+#include "BCC.c"
 
 bool error = false;
+bcc_error_t bcc_error_callback = NULL;   /* extern in BCC.h — define it here */
 
-void error_callback(char *position, const char *string) {
-  Serial.print("error: ");
+void bcc_error_handler(uint16_t line, const char *position, const char *string) {
+  Serial.print("Compilation error: ");
+  Serial.print(string);
+  Serial.print(" (line ");
+  Serial.print(line);
+  Serial.println(")");
+  error = true;
+}
+
+void biplan_error_callback(const char *position, const char *string) {
+  Serial.print("Runtime error: ");
   Serial.print(string);
   if(position) {
     Serial.print(" ");
@@ -21,8 +28,8 @@ void error_callback(char *position, const char *string) {
 };
 
 char program[] =
-"# BIPLAN access by reference test \n\
-# Strings \n\
+"// BIPLAN access by reference test \n\
+// Strings \n\
 :strTest = \"this is a test\" \n\
 :anotherTest = \"another test\" \n\
 :str = \"another string\" \n\
@@ -43,10 +50,14 @@ void setup() {
   Serial.print("Program length: ");
   Serial.print(length);
   Serial.println(" bytes");
+
   uint32_t time = millis();
-  // Compile
-  Serial.print("\nBCC compilation result:\n\n");
-  compiler.run(program);
+  bcc_error_callback = bcc_error_handler;
+  if(!bcc_run(program)) {
+    Serial.println("Compilation failed. Fix your code and retry.");
+    error = true;
+  }
+
   // Print compiled source
   Serial.print("\nBIPLAN machine language:\n\n");
   Serial.print(program);
@@ -70,7 +81,7 @@ void setup() {
   // Initialize interpreter
   bip_init(
     program,
-    error_callback,
+    biplan_error_callback,
     &Serial,
     &Serial,
     &Serial

@@ -1,13 +1,20 @@
-#include "BCC.h"
-#include "BIPLAN.h"
-
-BCC compiler;
+#include "BIPLAN.c"
+#include "BCC.c"
 
 bool error = false;
+bcc_error_t bcc_error_callback = NULL;   /* extern in BCC.h — define it here */
 
-void error_callback(char *position, const char *string) {
-  if(position) Serial.print("Runtime error: ");
-  else Serial.print("Compilation error: ");
+void bcc_error_handler(uint16_t line, const char *position, const char *string) {
+  Serial.print("Compilation error: ");
+  Serial.print(string);
+  Serial.print(" (line ");
+  Serial.print(line);
+  Serial.println(")");
+  error = true;
+}
+
+void biplan_error_callback(const char *position, const char *string) {
+  Serial.print("Runtime error: ");
   Serial.print(string);
   if(position) {
     Serial.print(" ");
@@ -17,10 +24,10 @@ void error_callback(char *position, const char *string) {
   }
   Serial.println();
   error = true;
-};
+}
 
-char program[] =
-"# Unary test \n\
+char program[BCC_MAX_PROGRAM_SIZE] =
+"// Unary test \n\
 print \"Chained unary test:\n\" \n\
 @unary = 0 \n\
 print \"Expected: 2 - Computed: \", ++++@unary \n\
@@ -31,24 +38,24 @@ stop\n";
 void setup() {
   pinMode(13, OUTPUT);
   Serial.begin(115200);
-  // Show human readable input program
   Serial.print("\nBIPLAN human-readable source:\n\n");
   Serial.print(program);
   uint16_t length = strlen(program);
-  // Print stats
   Serial.println("\n--------------------------");
   Serial.print("Program length: ");
   Serial.print(length);
   Serial.println(" bytes\n");
+
   uint32_t time = millis();
-  // Compile
-  compiler.error_callback = error_callback;
-  compiler.run(program);
-  // Print compiled source
+  bcc_error_callback = bcc_error_handler;
+  if(!bcc_run(program)) {
+    Serial.println("Compilation failed. Fix your code and retry.");
+    error = true;
+  }
+
   Serial.print("\nBIPLAN machine language:\n\n");
   Serial.print(program);
   uint16_t new_length = strlen(program);
-  // Print Stats
   Serial.println("\n\n--------------------------");
   Serial.print("Compilation duration: ");
   Serial.print(millis() - time);
@@ -64,13 +71,9 @@ void setup() {
   Serial.println("%");
   Serial.println("Program output:");
   Serial.println();
-  // Initialize interpreter
-  bip_init(program, error_callback, &Serial, &Serial, &Serial);
-  // Check for compilation errors
-  if(error) {
-    bip_ended = true;
-    Serial.println("Fix your code and retry.");
-  }
+
+  bip_init(program, biplan_error_callback, &Serial, &Serial, &Serial);
+  if(error) bip_ended = true;
 }
 
 void loop() {

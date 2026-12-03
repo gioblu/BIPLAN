@@ -1,14 +1,20 @@
-#include "BCC.h"
-#include "BIPLAN.h"
-
-BCC compiler;
-
+#include "BIPLAN.c"
+#include "BCC.c"
 
 bool error = false;
+bcc_error_t bcc_error_callback = NULL;   /* extern in BCC.h — define it here */
 
-void error_callback(char *position, const char *string) {
-  if(position) Serial.print("Runtime error: ");
-  else Serial.print("Compilation error: ");
+void bcc_error_handler(uint16_t line, const char *position, const char *string) {
+  Serial.print("Compilation error: ");
+  Serial.print(string);
+  Serial.print(" (line ");
+  Serial.print(line);
+  Serial.println(")");
+  error = true;
+}
+
+void biplan_error_callback(const char *position, const char *string) {
+  Serial.print("Runtime error: ");
   Serial.print(string);
   if(position) {
     Serial.print(" ");
@@ -21,25 +27,20 @@ void error_callback(char *position, const char *string) {
 };
 
 char program[] =
-"# Test inc speed \n\
+"// Test inc speed \n\
 print \"BIPLAN cycles test start...\n\" \n\
 @inc = 0 \n\
 @time = millis \n\
-for $i = 0 to 10000 \n\
+for #i = 0 to 10000 \n\
  ++@inc \n\
 next \n\
-print millis - @time, \"ms  - for   10000 increments\", \"\n\" \n\
+print millis - @time, \"ms - for   10000 increments\", \"\n\" \n\
 @inc = 0\n\
 @time = millis\n\
 while @inc < 10000 \n\
   ++@inc \n\
 next \n\
 print millis - @time, \"ms - while 10000 increments\", \"\n\" \n\
-@inc = 0\n\
-@time = millis\n\
-label @loop \n\
-if ++@inc < 10000 jump @loop end \n\
-print millis - @time, \"ms - jump  10000 increments\", \"\n\" \n\
 print \"BIPLAN cycles test ended.\n\" \n\
 stop\n";
 
@@ -55,10 +56,14 @@ void setup() {
   Serial.print("Program length: ");
   Serial.print(length);
   Serial.println(" bytes\n");
+
   uint32_t time = millis();
-  // Compile
-  compiler.error_callback = error_callback;
-  compiler.run(program);
+  bcc_error_callback = bcc_error_handler;
+  if(!bcc_run(program)) {
+    Serial.println("Compilation failed. Fix your code and retry.");
+    error = true;
+  }
+
   // Print compiled source
   Serial.print("\nBIPLAN machine language:\n\n");
   Serial.print(program);
@@ -82,7 +87,7 @@ void setup() {
   // Initialize interpreter
   bip_init(
     program,
-    error_callback,
+    biplan_error_callback,
     &Serial,
     &Serial,
     &Serial

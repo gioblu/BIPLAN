@@ -1,14 +1,21 @@
 
-#include "BCC.h"
-#include "BIPLAN.h"
-
-BCC compiler;
-
+#include "BIPLAN.c"
+#include "BCC.c"
 
 bool error = false;
+bcc_error_t bcc_error_callback = NULL;   /* extern in BCC.h — define it here */
 
-void error_callback(char *position, const char *string) {
-  Serial.print("error: ");
+void bcc_error_handler(uint16_t line, const char *position, const char *string) {
+  Serial.print("Compilation error: ");
+  Serial.print(string);
+  Serial.print(" (line ");
+  Serial.print(line);
+  Serial.println(")");
+  error = true;
+}
+
+void biplan_error_callback(const char *position, const char *string) {
+  Serial.print("Runtime error: ");
   Serial.print(string);
   if(position) {
     Serial.print(" ");
@@ -38,9 +45,9 @@ next \n\
 print :str, \"\n\" \n\
 @range = number :str \n\
 @time = millis \n\
-for $i = 0 to @range \n\
-  if prime($i) \n\
-    print $i, \"\n\" \n\
+for #i = 0 to @range \n\
+  if prime(#i) \n\
+    print #i, \"\n\" \n\
     ++@result \n\
   end \n\
 next \n\
@@ -48,16 +55,17 @@ print \"Elapsed time: \", millis - @time, \" milliseconds \n\" \n\
 print \"Prime numbers found: \", @result, \"\n\" \n\
 restart \n\
 function prime($n) \n\
-  if $n <= 1 result = 0 end \n\
-  else if $n <= 3 result = 1 end \n\
-  else if ($n % 2 == 0) || ($n % 3 == 0) result = 0 end \n\
+  if $n <= 1 return 0 end \n\
+  else if $n <= 3 return 1 end \n\
+  else if ($n % 2 == 0) || ($n % 3 == 0) return 0 end \n\
   else \n\
-    for $u = 2 to sqrt($n) + 1 \n\
-      if($n % $u == 0) result = 0 end \n\
-      if $n == $u result = 1 end \n\
+    for #u = 2 to sqrt($n) + 1 \n\
+      if($n % #u == 0) return 0 end \n\
+      if $n == #u return 1 end \n\
     next \n\
   end \n\
-return 1 \n\
+  return 1 \n\
+done \n\
 \n";
 
 void setup() {
@@ -72,11 +80,13 @@ void setup() {
   Serial.print("Program length: ");
   Serial.print(length);
   Serial.println(" bytes");
+    
   uint32_t time = millis();
-  // Compile
-  Serial.print("\nBCC compilation result:\n\n");
-  compiler.error_callback = error_callback;
-  compiler.run(program);
+  bcc_error_callback = bcc_error_handler;
+  if(!bcc_run(program)) {
+    Serial.println("Compilation failed. Fix your code and retry.");
+    error = true;
+  }
   // Print compiled source
   Serial.print("\nBIPLAN machine language:\n\n");
   Serial.print(program);
@@ -100,7 +110,7 @@ void setup() {
   // Initialize interpreter
   bip_init(
     program,
-    error_callback,
+    biplan_error_callback,
     &Serial,
     &Serial,
     &Serial

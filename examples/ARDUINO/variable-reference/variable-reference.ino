@@ -1,14 +1,21 @@
 
-#include "BCC.h"
-#include "BIPLAN.h"
-
-BCC compiler;
-
+#include "BIPLAN.c"
+#include "BCC.c"
 
 bool error = false;
+bcc_error_t bcc_error_callback = NULL;   /* extern in BCC.h — define it here */
 
-void error_callback(char *position, const char *string) {
-  Serial.print("error: ");
+void bcc_error_handler(uint16_t line, const char *position, const char *string) {
+  Serial.print("Compilation error: ");
+  Serial.print(string);
+  Serial.print(" (line ");
+  Serial.print(line);
+  Serial.println(")");
+  error = true;
+}
+
+void biplan_error_callback(const char *position, const char *string) {
+  Serial.print("Runtime error: ");
   Serial.print(string);
   if(position) {
     Serial.print(" ");
@@ -21,24 +28,24 @@ void error_callback(char *position, const char *string) {
 };
 
 char program[] =
-"# Variables \n\
+"// Variables \n\
 @a = 10\n\
 @b = 22\n\
 @c = 14\n\
 @d = 9\n\
 print \"Variables initial state \n\" \n\
-# Print all variables \n\
-for $i = 0 to 3 \n\
-  print @[$i], \"\n\" \n\
+// Print all variables \n\
+for #i = 0 to 3 \n\
+  print @[#i], \"\n\" \n\
 next \n\
-# Set all variables \n\
-for $i = 0 to 3 \n\
-  @[$i] = $i \n\
+// Set all variables \n\
+for #i = 0 to 3 \n\
+  @[#i] = #i \n\
 next \n\
 print \"Variables state changed by reference \n\" \n\
-# Print all variables \n\
-for $i = 0 to 3 \n\
-  print @[$i], \"\n\" \n\
+// Print all variables \n\
+for #i = 0 to 3 \n\
+  print @[#i], \"\n\" \n\
 next \n\
 stop\n";
 
@@ -54,11 +61,13 @@ void setup() {
   Serial.print("Program length: ");
   Serial.print(length);
   Serial.println(" bytes");
+    
   uint32_t time = millis();
-  // Compile
-  Serial.print("\nBCC compilation result:\n\n");
-  compiler.error_callback = error_callback;
-  compiler.run(program);
+  bcc_error_callback = bcc_error_handler;
+  if(!bcc_run(program)) {
+    Serial.println("Compilation failed. Fix your code and retry.");
+    error = true;
+  }
   // Print compiled source
   Serial.print("\nBIPLAN machine language:\n\n");
   Serial.print(program);
@@ -82,7 +91,7 @@ void setup() {
   // Initialize interpreter
   bip_init(
     program,
-    error_callback,
+    biplan_error_callback,
     &Serial,
     &Serial,
     &Serial
