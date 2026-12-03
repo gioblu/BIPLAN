@@ -142,7 +142,7 @@ int main(int argc, char *argv[]) {
 
   // Handle compile-only mode (biplan -c fib.biplan fib.bip)
   if(mode_compile_only) {
-    printf("\nBCC (BIP Compiler Collection) - Embedded Engine\nGiovanni Blu Mitolo 2026\n\n");
+    printf("\nBCC (BIP Compiler Collection)\nGiovanni Blu Mitolo 2026\n\n");
     init_program(compile_src);
     printf("| Source   | %s (%ldB)\n", compile_src, p_size);
 
