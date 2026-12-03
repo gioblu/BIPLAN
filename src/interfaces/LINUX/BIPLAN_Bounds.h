@@ -108,13 +108,13 @@
 /* Maximum length of a string. --------------------------------------------- */
 
 #ifndef BP_STRING_MAX
-  #define BP_STRING_MAX 100
+  #define BP_STRING_MAX 10000
 #endif
 
 /* Maximum amount of nested cycles (for, while) ---------------------------- */
 
 #ifndef BP_CYCLE_DEPTH
-  #define BP_CYCLE_DEPTH 10
+  #define BP_CYCLE_DEPTH 20
 #endif
 
 /* Maximum length of paths passed to include ------------------------------- */

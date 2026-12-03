@@ -749,7 +749,9 @@ int bcc_run(char *prog) {
      (comments could be present before them) and then remove the comments
      present in the included files. */
   bcc_remove_comments(prog);
-  bcc_compile_includes(prog);
+  #if !defined(ARDUINO)
+    bcc_compile_includes(prog);
+  #endif  
   bcc_remove_comments(prog);
   bcc_check_redefinition(prog, 0); // Check macro redefinition
   bcc_compile_macros(prog);

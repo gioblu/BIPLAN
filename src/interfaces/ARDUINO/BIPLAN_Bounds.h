@@ -2,7 +2,7 @@
 /* BIPLAN maximum program size --------------------------------------------- */
 
 #ifndef BCC_MAX_PROGRAM_SIZE
-  #define BCC_MAX_PROGRAM_SIZE 500
+  #define BCC_MAX_PROGRAM_SIZE 1024
 #endif
 
 /* Memory size in bytes ---------------------------------------------------- */
@@ -24,7 +24,7 @@
 /* Maximum length of keywords ---------------------------------------------- */
 
 #ifndef BP_KEYWORD_MAX
-  #define BP_KEYWORD_MAX 10
+  #define BP_KEYWORD_MAX 20
 #endif
 
 /* Maximum amount of files ------------------------------------------------- */
