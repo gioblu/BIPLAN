@@ -120,7 +120,7 @@ The following table contains the whole BIPLAN to BIP bytecode dictionary.
 | [`index`](/documentation/system-functions.md#index)             | `a` | 97  |
 | [`char`](/documentation/system-functions.md#print)              | `b` | 98  |
 | [`continue`](/documentation/cycles.md#continue)                 | `c` | 99  |
-|                                                                 | `d` | 100 |
+| [`done`](/documentation/functions.md)                           | `d` | 100 |
 | [`input`](/documentation/system-functions.md#input)             | `e` | 101 |
 | [`function`](/documentation/functions.md) (followed by address) | `f` | 102 |
 | [`serial`](/documentation/system-functions.md#serial-open)      | `g` | 103 |
