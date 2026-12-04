@@ -228,7 +228,7 @@ BP_FUN_T void bip_var_addr_call() {
   } else if(dcd_current == BP_FOR_ADDR) {
     DCD_NEXT;
     uint8_t bp_vac_for = *(dcd_ptr - 1) - BP_OFFSET;
-    bip_for_variables[bp_vac_for - 1] = bip_eval(1);
+    bip_for_variables[bp_vac_for] = bip_eval(1);
   } else {
     BP_VAR_T bp_vac_acc = bip_access(BP_VAR_ACC);
     BP_SET_VARIABLE(bp_vac_acc, bip_eval(1));
