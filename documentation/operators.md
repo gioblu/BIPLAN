@@ -30,14 +30,16 @@
 
 ### Operator precedence
 
-BIPLAN uses a layered recursive descent parser that naturally enforces standard mathematical hierarchy that perfectly mirrors standard C precedence:
+BIPLAN uses a recursive descent parser that implements the precedence of operators:
 
-1. Factor: Parentheses, numbers, constants, variables, function calls and system functions
-2. Term: `*`, `/`, `%`
-3. Expression: `+`, `-`, `&`, `|`, `^`, `<<`, `>>`
-4. Relation: `==`, `!=`, `<`, `>`, `<=`, `>=`, `&&`, `||`
+1. Logic or: `||`
+2. Logic and: `&&`
+3. Relation: `==`, `!=`, `<`, `>`, `<=`, `>=`
+4. Expression: `+`, `-`, `&`, `|`, `^`, `<<`, `>>`
+5. Term: `*`, `/`, `%`
+6. Factor: Parentheses, numbers, constants, variables, function calls and system functions
 
-For this reason this expression `2 + 3 * 4` evaluates to `14`; multiplication has a higher precedence than addition.
+For this reason this expression `2 + 3 * 4` evaluates to `14` because multiplication has a higher precedence than addition.
 
 ### Operator syntax
 
