@@ -161,7 +161,7 @@ BPM_SERIAL_T       bip_serial_fun;
   }
 
 /* PRECEDENCE (1: > >= != == 2: + & >> 3: * / %) --------------------------- */
-static uint8_t bp_precedence(char c) {
+BP_FUN_T uint8_t bp_precedence(char c) {
   switch(c) {
     case BP_MULT: case BP_DIV: case BP_MOD: return 5;
     case BP_PLUS: case BP_MINUS: case BP_AND: case BP_OR:
@@ -174,7 +174,7 @@ static uint8_t bp_precedence(char c) {
   }
 }
 
-static BP_VAR_T bp_apply(char op, BP_VAR_T a, BP_VAR_T b) {
+BP_FUN_T BP_VAR_T bp_apply(char op, BP_VAR_T a, BP_VAR_T b) {
   switch(op) {
     case BP_MULT: return a * b;
     case BP_DIV:  if(!b) { 
@@ -204,7 +204,7 @@ static BP_VAR_T bp_apply(char op, BP_VAR_T a, BP_VAR_T b) {
   return 0;
 }
 
-static BP_VAR_T bip_eval(uint8_t min) {
+BP_FUN_T BP_VAR_T bip_eval(uint8_t min) {
   BP_VAR_T a = bip_factor();
   uint8_t p;
   while((p = bp_precedence(dcd_current)) >= min) {
