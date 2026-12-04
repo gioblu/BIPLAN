@@ -204,7 +204,7 @@ int main(int argc, char *argv[]) {
   while(bip_run());
   t = BPM_MICROS() - t;
 
-  if(verbose) printf("\n\n\033[32m✅ Terminated without errors\033[m\nExecution duration: %u microseconds \n\n", t);
+  if(verbose) printf("\n\n\033[32mTerminated without errors\033[m\nExecution duration: %u microseconds \n\n", t);
   else printf("\n");
 
   exit(EXIT_SUCCESS);
