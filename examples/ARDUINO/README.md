@@ -34,8 +34,8 @@ Run the following command from the repository root:
 
 ```bash
 arduino-cli compile --fqbn arduino:avr:mega \
-  --build-property "compiler.cpp.extra_flags=-I$(pwd)/src" \
-  examples/ARDUINO/conditions --clean
+--build-property "compiler.cpp.extra_flags=-I$(pwd)/src" \
+examples/ARDUINO/conditions --clean
 ```
 This command will compile the `examples/ARDUINO/conditions` example.
 
@@ -44,8 +44,7 @@ This command will compile the `examples/ARDUINO/conditions` example.
 Execute the following command to open the serial monitor and see what happened:
 
 ```bash
-arduino-cli upload --fqbn arduino:avr:mega -p /dev/ttyACM0 \
-  examples/ARDUINO/conditions
+arduino-cli upload --fqbn arduino:avr:mega -p /dev/ttyACM0 examples/ARDUINO/conditions
 
 arduino-cli monitor -p /dev/ttyACM0 -c baudrate=115200
 ```
