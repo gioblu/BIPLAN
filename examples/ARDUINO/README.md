@@ -41,11 +41,10 @@ This command will compile the `examples/ARDUINO/conditions` example.
 
 ### Flash and monitor
 
-Execute the following command to open the serial monitor and see what happened:
+Executing the following commands will flash the board with the compiled sketch and open the serial monitor:
 
 ```bash
 arduino-cli upload --fqbn arduino:avr:mega -p /dev/ttyACM0 examples/ARDUINO/conditions
-
 arduino-cli monitor -p /dev/ttyACM0 -c baudrate=115200
 ```
 
