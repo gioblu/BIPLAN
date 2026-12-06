@@ -54,4 +54,4 @@ BIPLAN conditions test start...
 Block if ok
 ```
 
-> The monitor DTR/RTS on connect auto-resets the Mega. You may see a garbled data before the output :) that's normal.
+> The monitor when connecting auto-resets the Mega. You may see a garbled data before the output :) that's normal.
