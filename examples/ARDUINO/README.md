@@ -18,7 +18,7 @@ arduino-cli core install arduino:avr
 
 ### Serial port permissions on Linux
 
-The board appears as `/dev/ttyACM0`, owned by group `dialout`. Add yourself to that group **once**, then log out and back in (group changes only apply to new login sessions):
+The board appears as `/dev/ttyACM0`, owned by group `dialout`. Add yourself to that group once, then log out and back in (group changes only apply to new login sessions):
 
 ```bash
 sudo usermod -a -G dialout $USER
