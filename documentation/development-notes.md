@@ -152,7 +152,7 @@ mem[0] = 1
 print mem[0] // Prints 1
 ```
 
-This adds to the language the power of pointers while avoiding dynamic memory allocation and pointer-arithmetic bugs. Considering the hard ceiling in the addressess, `mem` gives a way to address 2^32 or 2^64 bytes of memory.
+This adds to the language the power of pointers while avoiding dynamic memory allocation and pointer-arithmetic bugs. Considering the hard ceiling in the addresses, `mem` gives a way to address 2^32 or 2^64 bytes of memory.
 
 #### Functions and loops
 
