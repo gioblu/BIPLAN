@@ -69,7 +69,7 @@ c = -c
 ```
 Again, it is evident that removing the semicolon, whitespace and breaks we would find ourselves facing ambiguity.
 
-Regarding blocks, or curly braces I decided to follow the footsteps of Ruby and BASIC, and just get away with keywords signaling the end of a block:
+Regarding blocks I decided to follow the footsteps of Ruby and BASIC, and just get away with keywords signaling the end of a block:
 ```
 if true
     print "Hello World!"
