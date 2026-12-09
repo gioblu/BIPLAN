@@ -209,6 +209,16 @@ The `include` was necessary to organize code and permit a sort of "standard libr
 
 While the "compiler" outputs tokenized source code, the interpreter has to interpret the resulting bip ASCII bytecode efficiently. Since I wouldn't use a traditional virtual machine I built the interpreter as highly optimized finite state machine stepping through bip bytecode character by character. Because variables, strings and functions are stored in static arrays and system functions are single ASCII characters, the dispatch overhead is minimal. There is no AST traversal at runtime, no object allocation, and no garbage collection pauses. The interpreter simply parses bip bytecode, executing instructions on the fly using pointer arithmetic. This approach is exactly what allows BIPLAN to run on a microcontroller while maintaining the interpretation speeds you see in the following benchmarks. Its operation is also reproducible and deterministic.
 
+Some parts of the interpreter are, in my opinion, quite elegant, look at how simple is the if implementation:
+```
+BP_FUN_T void bip_if_call() {
+  if((BP_VAR_T)(bip_eval(1)) > 0) return;
+  bip_skip_block();
+  if(dcd_current == BP_ELSE) DCD_NEXT;
+};
+```
+if the condition is true the function returns and the interpreter will later go further executing the contents of the block, otherwise it skips the block and the following `else` if present, also in this case, later the interpreter will go further executing contents of the else block. 
+
 ### Results
 I could write hundreds of pages about this journey, but I do not wish to annoy the reader. For this reason I will just present the results of the [benchmarks](/examples/LINUX/benchmarks/) I developed to compare 20 different programs implemented in BIPLAN and Python:
 
