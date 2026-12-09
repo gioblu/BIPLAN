@@ -220,7 +220,7 @@ BP_FUN_T void bip_if_call() {
 if the condition is true the function returns and the interpreter will later go further executing the contents of the block, otherwise it skips the block and the following `else` if present, also in this case, later the interpreter will go further executing contents of the else block. 
 
 ### Results
-I could write hundreds of pages about this journey, but I do not wish to annoy the reader. For this reason I will just present the results of the [benchmarks](/examples/LINUX/benchmarks/) I developed to compare 20 different programs implemented in BIPLAN and Python:
+I could write hundreds of pages about this journey, but I do not wish to annoy the reader. For this reason I will just present the results of the [benchmarks](/examples/LINUX/benchmarks/) I developed to compare 21 different programs implemented in BIPLAN and Python:
 
 | Language | Bytecode size | Compilation | Interpretation |
 | -------- | ------------- | ----------- | -------------- |
@@ -334,6 +334,8 @@ When `biplan` is compiled using the target `fast` it interprets bip bytecode 1.1
 
 biplan is 1.18 times faster than python3.
 ```
+
+Note on methodology: Each test runs `biplan file.biplan` against `python3 -B file.py` measuring total startup, compilation, and execution time. For simple programs, BIPLAN's minimal footprint wins, whereas Python pulls ahead on more complex algorithms.
 
 ### Conclusion
 
