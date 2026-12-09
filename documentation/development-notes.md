@@ -133,18 +133,18 @@ While implementing this I noticed that variables were stored in a contiguous arr
 
 ```
 @test = 111
-print @[0]  // Prints 111 or the value of the first variable defined
-@[0] = 2
+print @[index @test]  // Prints 111 or the value of the first variable defined
+@[index @test] = 2
 print @test // Prints 2
 ```
 
 The reference of a variable can be obtained prepending its name with `index`:
 
 ```
-@a_variable = 10 // index 0
-@variable = 1    // index 1
-@var = 22        // index 2
-print index @var // Prints 2 or the index of $var
+@a_variable = 10 
+@variable = 1    
+@var = 22        
+print index @var // Prints the index of @var
 ```
 
 So then, why not to allocate a static memory bank? So I introduced `mem` which can read or write one byte of memory.
