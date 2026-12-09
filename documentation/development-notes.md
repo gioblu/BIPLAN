@@ -10,13 +10,15 @@ I tend to embark on decade-long quests and in this one I recently reached a poin
 
 I started an open-ended research on the feasibility of building a usable computer using only Arduino boards and software I could more or less understand. Below you can see the crudity of the first prototype:
 
+[![Arduino BASIC standalone computer](https://i.ytimg.com/vi/xRZ9abs5ywA/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAE3BFts48el8vBVuhrPNcCN9LsUQ)](https://www.youtube.com/watch?v=xRZ9abs5ywA)
+
 (click on the image to open the video)
 
 This particular machine was built using:
 
 1) Arduino Mega used as GPU
 2) Arduino Nano used as keyboard controller
-3) Arduino Uno used as main CPU
+3) Arduino Duemilanove used as main CPU
 
 On the Arduino Mega I was using a modified version of [arduino-tvout](https://github.com/Avamander/arduino-tvout) to generate a composite video signal and render text on an old CRT monitor. For the keyboard, I was using the [PS2Keyboard](https://github.com/PaulStoffregen/PS2Keyboard) library and transmitting via serial to the main CPU. The main CPU was running [TinyBasicPlus](https://github.com/BleuLlama/TinyBasicPlus) and communicating with the GPU using a custom made parallel protocol written by me called [ClockLess](https://github.com/gioblu/ClockLess). In the video it is possible to see the protocol in action in the oscilloscope. The result was a machine with features comparable to an IBM 5150 booted into BASIC.
 
