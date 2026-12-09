@@ -224,8 +224,8 @@ I could write hundreds of pages about this journey, but I do not wish to annoy t
 
 | Language | Bytecode size | Compilation | Interpretation |
 | -------- | ------------- | ----------- | -------------- |
-| BIPLAN   | 1.12KB        | 347.65ms    | 1562.79ms      |
-| Python   | 8.17KB        | 2125.11ms   | 1844.24ms      |
+| BIPLAN   | 1.01KB        | 347.65ms    | 1562.79ms      |
+| Python   | 8.19KB        | 2125.11ms   | 1844.24ms      |
 
 1. The BIP bytecode format is **8.13 times more compact** than python's `pyc`
 2. `biplan` compiles **6.11 times faster** than `python3`
