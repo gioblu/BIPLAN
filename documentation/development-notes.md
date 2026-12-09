@@ -1,6 +1,6 @@
 ## BIPLAN development notes
 
-I love research and development, I am fascinated in developing new approaches to complex problems. Since 2010 I have been working on [PJON (Padded Jittering Operative Network)](https://github.com/gioblu/PJON) which was recently [implemented in silicon](http://asic.ethz.ch/2025/Pjononcroc.html) by the ETH Zurich university thanks to the research of [Pius Sieber](https://github.com/piussieber/).
+I love research and development and I am fascinated in developing new approaches to complex problems. Since 2010 I have been working on [PJON (Padded Jittering Operative Network)](https://github.com/gioblu/PJON) which was recently [implemented in silicon](http://asic.ethz.ch/2025/Pjononcroc.html) by the ETH Zurich university thanks to the research of [Pius Sieber](https://github.com/piussieber/).
 
 Since July 2017 I have been working on [BIPLAN](https://github.com/gioblu/BIPLAN) in my free time. It is a programming language implemented in less than 2000 lines of C that uses only static memory allocation and no other external dependencies. Both compiler and interpreter fit in 24KB of program memory and 4KB of RAM, so it can run on microcontrollers, vintage computers and real-time operating systems.
 
