@@ -125,7 +125,7 @@ To handle variables, the interpreter needs the type and the address they aim at.
 ```
 It is nice to have a hard ceiling, moreover, not very high, users will use variables carefully and will likely avoid declaring them uselessly.
 
-#### Pointers and Memory Access
+#### Pointers
 
 While implementing this I noticed that variables were stored in a contiguous array buffer, so I asked myself "Why not to let users access and modify this buffer as an array?". The construct `@[]` made the language more powerful, making variables accessible by reference:
 
