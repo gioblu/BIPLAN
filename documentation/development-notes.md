@@ -2,7 +2,7 @@
 
 I love research and development, I have been fascinated in testing new approaches to complex problems. Since 2010 I work on [PJON (Padded Jittering Operative Network)](https://github.com/gioblu/PJON) which was recently [implemented in silicon](http://asic.ethz.ch/2025/Pjononcroc.html) by the ETH Zurich university thanks to the research of [Pius Sieber](https://github.com/piussieber/).
 
-Since July 2017 I have been working on [BIPLAN](https://github.com/gioblu/BIPLAN) in my free time. It is a modern programming language implemented in C that uses only static memory allocation and no other external dependencies. Both compiler and interpreter fit in 24KB of program memory and 4KB of RAM, so it can run on microcontrollers, vintage computers and real-time operating systems.
+Since July 2017 I have been working on [BIPLAN](https://github.com/gioblu/BIPLAN) in my free time. It is a modern programming language implemented in less than 2000 line of C that uses only static memory allocation and no other external dependencies. Both compiler and interpreter fit in 24KB of program memory and 4KB of RAM, so it can run on microcontrollers, vintage computers and real-time operating systems.
 
 I tend to embark on decade-long quests and in this one I recently reached a point where the language is more or less usable and worthy to be released. If I knew how much time and effort was required to develop it, I would have never started, but at the same time it was one of the most rewarding experiments I have done and it all started with a very crappy homemade computer.
 
