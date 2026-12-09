@@ -116,7 +116,7 @@ How to represent literal numbers in source code? Why not with ASCII? If using a 
 
 #### Variables
 
-When I started working on variables, I needed a very simple way to identify the type and scope of a variable without expensive type inference or dynamic allocation. I ended up using sigils; in BIPLAN, `@` signals a global numeric variable and `:` signals a string:
+I needed a very simple way to identify the type and scope of a variable without expensive type inference or dynamic allocation. I ended up using sigils; in BIPLAN, `@` signals a global numeric variable and `:` signals a string:
 ```
 @num = 10
 ```
