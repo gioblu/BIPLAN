@@ -344,5 +344,5 @@ I ask for a bit of leniency: this is the first release of BIPLAN, made in almost
 
 I am convinced BIPLAN isn't going to replace Python or Lua, but it proves that we don't need megabytes of RAM, garbage collectors, type inference and abstract syntax trees to build useful and efficient programming languages. Today most of us are focused on building intelligent machines, avidly relying on intelligent machines, while forgetting how to build machines intelligently. I am releasing this "early" to see if there is still someone interested in shaving the yak and helping me bring BIPLAN and its standard library forward.
 
-If you are interested to know more check out the [README](https://github.com/gioblu/BIPLAN).
+If you would like to know more check out the [README](https://github.com/gioblu/BIPLAN).
 
