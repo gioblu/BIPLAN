@@ -219,6 +219,29 @@ BP_FUN_T void bip_if_call() {
 ```
 if the condition is true the function returns and the interpreter will later go further executing the contents of the block, otherwise it skips the block and the following `else` if present, also in this case, later the interpreter will go further executing contents of the else block. 
 
+### Architecture 
+While coding, in another sleepless night, I finally understood what I was doing. More than writing a language, I was engineering a computer:
+
+```
+BIP CR.1 COMPUTER ARCHITECTURE
+ _______________________________________________________________
+|             |                 |                               |
+| BIP DECODER | BIPLAN COMPILER | BIP INTERPRETER               |
+|_____________|___________ _____|_______ ___________ ___________|
+|             |           |             |           |           |
+| 87 FUNCTION | 2^32/2^64 | 87 VARIABLE | 87 STRING | 87 FILE   |
+| REGISTERS   | MEMORY    | REGISTERS   | REGISTERS | REGISTERS |
+|             | SPACE     |             |           |           |
+|_____________|___________|_____________|___________|___________|
+|        |         |       |       |           |         |      |
+| SERIAL | IO      | ADC   | MONO  | TEXT MODE | FILE    | IPC  |
+| PORT   | PORT    | DAC   | SOUND | GRAPHICS  | SYSTEM  | PIPE |
+|________|_________|_______|_______|___________|_________|______|
+
+```
+
+Obviously I dream of adding this to my collection of integrated circuits.
+
 ### Results
 I could write hundreds of pages about this journey, but I do not wish to annoy the reader. For this reason I will just present the results of the [benchmarks](/examples/LINUX/benchmarks/) I developed to compare 21 different programs implemented in BIPLAN and Python:
 
