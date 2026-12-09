@@ -120,7 +120,7 @@ I needed a very simple way to identify the type and scope of a variable without 
 ```
 @num = 10
 ```
-To handle variables, the interpreter needs the type and the address they aim at. The choice of using a single ASCII character for the address limits the maximum number of variables to 87 (127 minus control characters and reserved symbols), but it makes the interpreter incredibly fast:
+To handle variables, the interpreter needs the type and the address they aim at. The choice of using a single ASCII character for the address limits the maximum number of variables to 87 (127 minus control characters and reserved symbols), but it makes the interpreter fast:
 
 ```
 }$10
