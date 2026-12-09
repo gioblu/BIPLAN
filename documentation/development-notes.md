@@ -87,7 +87,9 @@ In BIPLAN `@` signals the numeric type and `:` the string type, the sigils must 
 I also thought deeply about conditions and one late night while ready to fall asleep I saw how I wanted conditions to work in BIPLAN. Why not to consider a condition true if its value is 1 and false otherwise? Other programming languages consider a negative value true, but is that sane? Look what you can you do implementing this paradigm:
 ```
 @value = -1
-if 1 - @value print "@value is <= 0"
+if 1 - @value
+    print "@value is <= 0"
+end
 ```
 By the way, that's what the compiler does, `not` is simply compiled to `1-`.
 
@@ -103,7 +105,7 @@ The result of this approach is extreme density at the cost of interpretation eff
 
 ```
 while io read 12 == HIGH
-  print "Pin 12 is HIGH"
+    print "Pin 12 is HIGH"
 next
 ```
 Compiles down to: `wEX12Q1p"Pin 12 is HIGH";`.
