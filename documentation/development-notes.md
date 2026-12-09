@@ -89,7 +89,7 @@ I also thought deeply about conditions and one late night while ready to fall as
 @value = -1
 if 1 - @value print "@value is <= 0"
 ```
-By the way, that's what the compiler does, `not` is simply compiled into `1-`.
+By the way, that's what the compiler does, `not` is simply compiled to `1-`.
 
 ### Bytecode, or is it?
 
