@@ -367,7 +367,7 @@ biplan is 1.18 times faster than python3.
 
 I ask for a bit of leniency: this is the first release of BIPLAN, made in almost a decade of passionate development. I am fully aware the code is not yet production-ready and I bet many computer scientists may curse me until the end of time, but I really crave for the feedback of the community.
 
-I am convinced BIPLAN isn't going to replace Python or Lua, but it proves that we don't need megabytes of RAM, garbage collectors, type inference and abstract syntax trees to build useful and efficient programming languages. Today most of us are focused on building intelligent machines, avidly relying on intelligent machines, while forgetting how to build machines intelligently. I am releasing this "early" to see if there is still someone interested in shaving the yak and helping me bring BIPLAN and its standard library forward.
+I am convinced BIPLAN isn't going to replace Python or Lua, but it proves that we don't need megabytes of RAM, garbage collectors, type inference and abstract syntax trees to build useful and efficient programming languages. I am releasing this "early" to see if there is still someone interested in shaving the yak and helping me bring BIPLAN and its standard library forward.
 
 If you would like to know more check out the [README](https://github.com/gioblu/BIPLAN).
 
