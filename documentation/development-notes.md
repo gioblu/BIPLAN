@@ -84,7 +84,7 @@ print @num, :str
 ```
 In BIPLAN `@` signals the numeric type and `:` the string type, the sigils must always prepend the variable name. With those the interpreter can operate efficiently without expensive type inference algorithms.
 
-I also thought deeply about conditions and one late night while ready to fall asleep I saw how I wanted conditions to work in BIPLAN. Why not to consider a value true if is 1 and false otherwise? Other programming languages consider a negative value true, but is that sane? Look what you can you do implementing this paradigm:
+I also thought deeply about conditions and one late night while ready to fall asleep I saw how I wanted conditions to work in BIPLAN. Why not to consider a condition true if its value is 1 and false otherwise? Other programming languages consider a negative value true, but is that sane? Look what you can you do implementing this paradigm:
 ```
 @value = -1
 if 1 - @value print "@value is <= 0"
