@@ -102,11 +102,11 @@ Instead of compiling high-level statements to a series of low level instructions
 The result of this approach is extreme density at the cost of interpretation efficiency. BIPLAN's bytecode is a valid C string that can be transmitted directly without encoding or other complex shenanigans. For example:
 
 ```
-if true
-    print "Hello World!"
-end
+while io read 12 == HIGH
+  print "Pin 12 is HIGH"
+next
 ```
-Compiles down to: `?1p"Hello World!"F`.
+Compiles down to: `wEX12Q1p"Pin 12 is HIGH";`.
 
 #### Numbers
 
