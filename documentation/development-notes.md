@@ -335,7 +335,8 @@ When `biplan` is compiled using the target `fast` it interprets bip bytecode 1.1
 biplan is 1.18 times faster than python3.
 ```
 
-Note on methodology: Each test runs `biplan file.biplan` against `python3 -B file.py` measuring total startup, compilation, and execution time. For simple programs, BIPLAN's minimal footprint wins, whereas Python pulls ahead on more complex algorithms.
+> [!NOTE]
+> Each test runs `biplan file.biplan` against `python3 -B file.py` measuring total startup, compilation, and execution time.
 
 ### Conclusion
 
