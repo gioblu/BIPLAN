@@ -49,7 +49,7 @@ I just needed a simple and modern programming language implemented in C, with ve
 
 ### Programming language development
 
-Around the time I started developing BIPLAN, I was working with Ruby a lot which influenced some of the syntax design choices. I also loved  to work with C-style languages but wanted to free myself from the curly braces and the semicolons, so my initial goal was to specify a cleaner syntax.
+Around the time I started developing BIPLAN, I was working with Ruby a lot which influenced some of the syntax design choices. I also loved  to work with C and C++ but wanted to free myself from the curly braces and the semicolons.
 
 In free-form programming languages like C, semicolons are present to help the parser identify the end of a statement:
 ```c
