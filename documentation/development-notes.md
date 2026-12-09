@@ -95,7 +95,7 @@ By the way, that's what the compiler does, `not` is simply compiled to `1-`.
 
 My first prototypes were interpreting source directly and their performance was comical. For this reason I started thinking about compilation, and the path I took was instinctive; I just started doing without being affected by the established methodologies. In my opinion research on such abstract subjects occurs in solitude, inwards, and is most effective when we are not affected by the liturgy of specialization and dogma. So what I ended up doing, being naive and curious, was not effectively compiling in the strictest sense, but implementing something similar to what BASIC offered in the 80s: **tokenized source code**, an early form of source-code compression.
 
-I needed a simple and hackable format, easily inspectable and easily readable by a human. So I asked myself: "Why not just use ASCII?". It was immediately clear that using an ASCII bytecode format I could have inspected it very easily, being just a text file, and I would have solved the endianness problem without a single line of code.
+I needed a simple and hackable format, easily inspectable by a human. So I asked myself: "Why not just use ASCII?". It was immediately clear that using an ASCII bytecode format I could have inspected it very easily, being just a text file, and I would have solved the endianness problem without a single line of code.
 
 Instead of compiling high-level statements to a series of low level instructions, I was just stripping away comments, whitespace, breaks, compressing variables to 2 character identifiers (type, address) and system functions down to a single character.
 
