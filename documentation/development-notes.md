@@ -91,7 +91,7 @@ if 1 - @value
     print "@value is <= 0"
 end
 ```
-By the way, that's what the compiler does, `not` is simply compiled to `1-`.
+By the way, that's what the compiler does, `not` is simply compiled to `1-`. I know it is a hack, I know it is inefficient, I know the number must be signed for this to work, but I like it too much to remove it for now.
 
 ### Bytecode, or is it?
 
