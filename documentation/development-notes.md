@@ -242,6 +242,7 @@ BIP CR.1 COMPUTER ARCHITECTURE
 
 ```
 Incredibly most of this machine can be emulated inside an Arduino Mega in 24KB of program memory and 4KB of RAM.
+
 Obviously I dream of adding this to my collection of integrated circuits.
 
 ### Results
