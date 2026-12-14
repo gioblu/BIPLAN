@@ -173,7 +173,7 @@ function fibonacci($a, locals: $b, $c)
   return $c
 done
 ```
-To make the interpreter simpler, function definitions are never expected to be encountered by it, so they must be defined after `stop`, which signals the end of the program. The compiler maps function's parameters and locals to the same shared address space. To reduce the implementation complexity I used the sigil `$` to identify parameters and locals. At runtime, the interpreter stores the caller's parameters in a static call stack before the call, then restores them on return. Doing so BIPLAN supports recursion while keeping variable lookup a lightweight array access. In essence, local variables are just unused parameters. This is what the program above looks like when compiled:
+To make the interpreter simpler, function definitions are never expected to be encountered by it, so they must be defined after `stop`, which signals the end of the program. The compiler maps function's parameters and locals to the same shared address space. To reduce the implementation complexity I used the sigil `$` to identify parameters and locals. At runtime, the interpreter stores the caller's parameters in a static call stack before the call, then restores them on return. This design supports recursion and reduces variable lookup to an array access. In essence, local variables are just unused parameters. This is what the program above looks like when compiled:
 
 ```
 p~$40)xf$}j}k}l)}k1@$0,}j}j}k}k}l}l}j+}k;r}ld
