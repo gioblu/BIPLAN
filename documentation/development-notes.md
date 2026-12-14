@@ -2,7 +2,7 @@
 
 I love research and development and I am fascinated in developing new approaches to complex problems. Since 2010 I have been working on [PJON (Padded Jittering Operative Network)](https://github.com/gioblu/PJON) which was recently [implemented in silicon](http://asic.ethz.ch/2025/Pjononcroc.html) by the ETH Zurich university thanks to the research of [Pius Sieber](https://github.com/piussieber/).
 
-Since July 2017 I have been working on [BIPLAN](https://github.com/gioblu/BIPLAN) in my free time. It is a programming language implemented in less than 2000 lines of C that uses only static memory allocation and no other external dependency. Both compiler and interpreter fit in 24KB of program memory and 4KB of RAM, so it can run on microcontrollers, vintage computers and real-time operating systems.
+Since July 2017 I have been working on [BIPLAN](https://github.com/gioblu/BIPLAN) in my free time. It is a programming language implemented in less than 2000 lines of C that uses only static memory allocation and no other external dependency. Both [compiler](https://github.com/gioblu/BIPLAN/blob/master/src/BCC.c) and [interpreter](https://github.com/gioblu/BIPLAN/blob/master/src/BIPLAN.c) fit in 24KB of program memory and 4KB of RAM, so it can run on microcontrollers, vintage computers and real-time operating systems.
 
 I tend to embark on decade-long quests and in this one I recently reached a point where the language is more or less usable and worthy to be released. If I knew how much time and effort was required to develop it, I would have never started, but at the same time it was one of the most rewarding experiments I have done and it all started with a very crappy homemade computer.
 
@@ -95,7 +95,7 @@ By the way, that's what the compiler does, `not` is simply compiled to `1-`. I k
 
 ### Bytecode, or is it?
 
-My first prototypes were interpreting source directly and their performance was comical. For this reason I started thinking about compilation, and the path I took was instinctive; I just started doing without being affected by the established methodologies. In my opinion research on such abstract subjects occurs in solitude, inwards, and is most effective when we are not affected by the liturgy of specialization and dogma. So what I ended up doing, being naive and curious, was not effectively compiling in the strictest sense, but implementing something similar to what BASIC offered in the 80s: **tokenized source code**, an early form of source-code compression.
+My first prototypes were interpreting source directly and their performance was comical. For this reason I started thinking about compilation, and the path I took was instinctive; I just started doing without being affected by the established methodologies. In my opinion research on such abstract subjects occurs in solitude, inwards, and is most effective when we are not affected by the liturgy of specialization and dogma. So what I ended up doing, being naive and curious, was not effectively compiling in the strictest sense, but implementing [BCC](https://github.com/gioblu/BIPLAN/blob/master/src/BCC.c), something similar to what BASIC offered in the 80s: **tokenized source code**, an early form of source-code compression.
 
 I needed a simple and hackable format, easily inspectable by a human. So I asked myself: "Why not just use ASCII?". It was immediately clear that using an ASCII bytecode format I could have inspected it very easily, being just a text file, and I would have solved the endianness problem without a single line of code.
 
@@ -108,7 +108,7 @@ while io read 12 == HIGH
     print "Pin 12 is HIGH"
 next
 ```
-Compiles down to: `wEX12Q1p"Pin 12 is HIGH";`.
+Compiles down to: `wEX12Q1p"Pin 12 is HIGH";`. And that's how i came up with `bip` bytecode.
 
 #### Numbers
 
@@ -209,7 +209,7 @@ The `include` was necessary to organize code and permit a sort of [standard libr
 
 ### Interpreter
 
-While the compiler outputs tokenized source code, the interpreter has to execute bip bytecode efficiently. Since I wouldn't use a traditional virtual machine I built the interpreter as an optimized finite state machine stepping through bip bytecode character by character. Because variables, strings and functions are stored in static arrays and system functions are single ASCII characters, the dispatch overhead is minimal. Furthermore, there is no AST traversal, object allocation nor garbage collection pauses. The interpreter simply parses bip bytecode, executing instructions on the fly using pointer arithmetic. This approach is what allows BIPLAN to run on a microcontroller while maintaining the performance you can see in the following benchmarks. Its operation is also reproducible and deterministic.
+While the [compiler](https://github.com/gioblu/BIPLAN/blob/master/src/BCC.c) outputs tokenized source code, the [interpreter](https://github.com/gioblu/BIPLAN/blob/master/src/BIPLAN.c) has to execute bip bytecode efficiently. Since I wouldn't use a traditional virtual machine I built the interpreter as an optimized finite state machine stepping through bip bytecode character by character. Because variables, strings and functions are stored in static arrays and system functions are single ASCII characters, the dispatch overhead is minimal. Furthermore, there is no AST traversal, object allocation nor garbage collection pauses. The interpreter simply parses bip bytecode, executing instructions on the fly using pointer arithmetic. This approach is what allows BIPLAN to run on a microcontroller while maintaining the performance you can see in the following benchmarks. Its operation is also reproducible and deterministic.
 
 Some parts of the interpreter are, in my opinion, quite elegant, look at how simple is the `if` implementation:
 ```
