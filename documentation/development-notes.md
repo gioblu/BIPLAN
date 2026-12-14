@@ -91,7 +91,7 @@ if 1 - @value
     print "@value is <= 0"
 end
 ```
-By the way, that's what the compiler does, `not` is simply compiled to `1-`. I know it is inefficient, and probably I should use the underlying `!` in c and assign a bytecode address to it, but, I like it too much to remove it for now.
+By the way, that's what the compiler does, `not` is simply compiled to `1-`. I know it is inefficient, and probably I should use the underlying `!` in C and assign a bytecode address to it, but, I like it too much to remove it for now.
 
 ### Bytecode, or is it?
 
