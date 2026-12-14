@@ -205,7 +205,7 @@ next
 
 ### Includes
 
-The `include` was necessary to organize code and permit a sort of "standard library" to be implemented and used efficiently. So I implemented the file inclusion. It is incredibly simple, the file included is simply appended at the end of the program which is included into, functions that are never called are removed by the compiler implementing effectively dead-code elimination.
+The `include` was necessary to organize code and permit a sort of [standard library](https://github.com/gioblu/BIPLAN/tree/master/src/utils/libraries) to be implemented and used efficiently. So I implemented the file inclusion. It is incredibly simple, the file included is simply appended at the end of the program which is included into, functions that are never called are removed by the compiler implementing effectively dead-code elimination.
 
 ### Interpreter
 
