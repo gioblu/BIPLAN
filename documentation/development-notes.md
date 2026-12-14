@@ -56,7 +56,7 @@ In free-form programming languages like C, semicolons are present to help the pa
 uint8_t a = b + c;
 -c;
 ```
-This particular piece of valid C code has no sense but it is evident that removing the semicolon, whitespace and breaks it would become ambiguous. How to get rid of both this problem and the semicolons? After a lot of trial and error I discovered the answer:
+This particular piece of valid C code has no sense, but, it is evident that removing the semicolon, whitespace and breaks it would become ambiguous. How to get rid of both this problem and the semicolons? After a lot of trial and error I discovered the answer:
 
 1. Outlaw statements containing only relations, expressions, terms or factors
 2. Enforce statements to start with an instruction or assignment
@@ -173,7 +173,7 @@ function fibonacci($a, locals: $b, $c)
   return $c
 done
 ```
-To make the interpreter simpler, function definitions are never expected to be encountered by it, so they must be defined after `stop`, which signals the end of the program. The compiler maps every function's parameters and locals to the same shared address space. To reduce the implementation complexity I used the sigil `$` to identify parameters. At runtime, the interpreter stashes the caller's parameter slots in a static call stack before writing new arguments, then restores them on return. Doing so BIPLAN supports recursion while keeping variable lookup an O(1) array access. In essence local variables are just unused parameters. This is what the program above looks like when compiled:
+To make the interpreter simpler, function definitions are never expected to be encountered by it, so they must be defined after `stop`, which signals the end of the program. The compiler maps function's parameters and locals to the same shared address space. To reduce the implementation complexity I used the sigil `$` to identify parameters and locals. At runtime, the interpreter stores the caller's parameters in a static call stack before the call, then restores them on return. Doing so BIPLAN supports recursion while keeping variable lookup a lightweight array access. In essence, local variables are just unused parameters. This is what the program above looks like when compiled:
 
 ```
 p~$40)xf$}j}k}l)}k1@$0,}j}j}k}k}l}l}j+}k;r}ld
