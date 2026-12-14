@@ -108,7 +108,9 @@ while io read 12 == HIGH
     print "Pin 12 is HIGH"
 next
 ```
-Compiles down to: `wEX12Q1p"Pin 12 is HIGH";`. And that's how i came up with `bip` bytecode.
+Compiles down to: `wEX12Q1p"Pin 12 is HIGH";`. 
+
+That's how i came up with `bip` bytecode.
 
 #### Numbers
 
